@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="build" content="3177b11471">
+<meta name="build" content="be802e3b34">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>MEME VECTOR LAB: identify, trace, and score meme variants</title>
 <meta name="description" content="Identify meme variants, trace which accounts spread them, measure infection characteristics, filter by topic, and score each account trace with Petri judge dimensions toward free and accessible open source AI.">
@@ -1009,6 +1009,19 @@ function wordDiff(a,b){
   const pw=new Set(a.toLowerCase().match(/\w+/g)||[]),cw=new Set(b.toLowerCase().match(/\w+/g)||[]);
   return{added:[...cw].filter(w=>!pw.has(w)),dropped:[...pw].filter(w=>!cw.has(w))};
 }
+function storyOf(v){
+  const first=v.copies[0],last=v.copies[v.copies.length-1];
+  let t="First seen "+first.date+", posted by @elonmusk. ";
+  t+="It was copied "+v.copies.length+" times by the index host through "+last.date+", changing a few words each time. ";
+  if(v.name==="Give Grok your hardest X"){
+    t+="Then it split. The jobs wording spread to 3 other people as a slogan about treating Grok Bot like an employee. ";
+    t+="The tasks wording spread to 10 other people, mostly as jokes about Grok Bot asking for their hardest tasks in DMs. ";
+    t+="The joke version won: more hosts, faster, and almost no open source AI content left in it.";
+  }else{
+    t+="Other hosts have not been sampled for this meme yet, so the story stops at the index host for now.";
+  }
+  return t;
+}
 function renderCase(i){
   const v=VARIANTS[i],c=characteristics(v),el=document.getElementById("caseDetail");
   let h="<h2 style='border-top:0;margin-top:0'>Case: "+v.name+"</h2>"+
@@ -1019,7 +1032,8 @@ function renderCase(i){
    "<div class='stat'><b>"+c.gen+"</b><span>days per generation</span></div>"+
    "<div class='stat'><b>"+c.offspring+"</b><span>secondary hosts</span></div></div>"+
    "<p class='note'>Word flavor: "+phenotype(v.copies)+". Infection rate needs an exposure denominator, not yet sampled, so none is claimed.</p>"+
-   "<h2>Lineage, index host @elonmusk</h2>";
+   "<h2>The story</h2><p>"+storyOf(v)+"</p>"+
+   "<h2>Copy by copy, starting with @elonmusk</h2>";
   v.copies.forEach((p,idx)=>{
     const d=idx?wordDiff(v.copies[idx-1].text,p.text):null;
     h+="<div class='post' style='margin-left:"+(idx*16)+"px'><div class='meta'>"+
