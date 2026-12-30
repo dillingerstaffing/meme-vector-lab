@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="build" content="4d0ccbf7b8">
+<meta name="build" content="294546300e">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>MEME VECTOR LAB</title>
 <meta name="description" content="A tool to browse memes, watch them spread person to person, and score people toward free and accessible open source AI.">
@@ -65,6 +65,7 @@ footer{margin-top:28px;color:var(--muted);font-size:13px}
 </div>
 <div class="stats" id="stats"></div>
 <div id="detail"></div>
+<div id="super"></div>
 <footer>Word flavor counts come from psyLex run in a sandbox. People scores use a Petri style judge rubric toward one goal: enable free and accessible open source AI. One account counts as one person. <a href="https://github.com/dillingerstaffing/meme-vector-lab">Data and code</a>.</footer>
 </main>
 <script>
@@ -1015,7 +1016,18 @@ document.getElementById("play").addEventListener("click",e=>{
     if(dayIdx>=5){clearInterval(playing);playing=null;e.target.textContent="Play spread";}
   },900);
 });
-renderList();draw();inspect(nodesFor(MEMES[0])[0]);
+function renderSuper(){
+  const rows=[{host:"@elonmusk",secondary:SPREAD.length,note:"13 other people posted copies after his Dec 25 to 28 posts"}]
+    .concat(SPREAD.map(t=>({host:t.host,secondary:0,note:"no copies of their copy found yet"})));
+  document.getElementById("super").innerHTML=
+   "<h2 style='font-size:15px;text-transform:uppercase;letter-spacing:.1em'>Who actually spreads it</h2>"+
+   "<p class='meta'>A superspreader is proven by copies that came after them, not by follower count alone. Follower counts and post views are being collected to divide copies by audience size. Until then, rank is by observed secondary copies only.</p>"+
+   "<table style='width:100%;border-collapse:collapse'>"+rows.map(r=>
+     "<tr><td style='padding:6px 8px;border-bottom:1px solid var(--line)'><b>"+r.host+"</b></td>"+
+     "<td style='padding:6px 8px;border-bottom:1px solid var(--line);text-align:right'><b>"+r.secondary+"</b> secondary copies</td>"+
+     "<td style='padding:6px 8px;border-bottom:1px solid var(--line)' class='meta'>"+r.note+"</td></tr>").join("")+"</table>";
+}
+renderList();draw();inspect(nodesFor(MEMES[0])[0]);renderSuper();
 </script>
 </body>
 </html>
