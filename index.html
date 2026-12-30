@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="build" content="f0a6067840">
+<meta name="build" content="7baa2d9a0e">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>MEME VECTOR LAB</title>
 <meta name="description" content="A tool to browse memes, watch them spread person to person, and score people toward free and accessible open source AI.">
@@ -888,7 +888,29 @@ const SPREAD=[
  {host:"@itss_inna",date:"2026-12-30",kind:"posted",version:"tasks",score:5,text:"What on earth is the grok bot doing in my DMs asking to give him my hardest tasks!",url:"https://x.com/itss_inna/status/2138309889596477827"},
  {host:"@bwcthroww",date:"2026-12-30",kind:"posted",version:"tasks",score:5,text:"I do not think the Grok Bot understands what it could get from me when it keeps asking to give it my hardest tasks in my DMs",url:"https://x.com/bwcthroww/status/2138323472367685705"}
 ];
+const FOLLOWERS={"@elonmusk":"239.3M","@DancingCalf":"53","@FCF_Freddy":"4,201","@uchekene_":"2,292","@ETC":"2,056","@a__2014a":"114","@Te_te_krub":"2,176","@hcfountain":"921","@mayorxbt":"4,577","@RSI_Lance":"3,019","@Spectre_33":"9","@alext_works":"10.4K","@itss_inna":"133","@bwcthroww":"2,397"};
+const ELON_VIEWS="22.8M views and 5,430 reposts across his 3 posts";
+const OTHER_SPREAD={
+ "Civilization scale":[
+  {host:"@QuantX_",date:"2026-12-30",text:"Starship will enable a multiplanetary future."},
+  {host:"@TNG512",date:"2026-12-30",text:"Starship will enable humanity to become a multi-planetary species, one city on Mars at a time."},
+  {host:"@MSBIntel",date:"2026-12-29",text:"Elon Musk says SpaceX Starship will enable a lunar base."},
+  {host:"@JulySpaceX",date:"2026-12-29",text:"Starship will enable humanity to build a city on the Moon."},
+  {host:"@Titan_AI_2026",date:"2026-12-29",text:"Starship will enable mass access to the Moon and Mars."}],
+ "Physics aphorism":[
+  {host:"@Outer_Worlds",date:"2026-12-28",text:"Exponential growth is the most powerful force in the Universe"},
+  {host:"@C2Roger83",date:"2026-12-26",text:"Exponential growth is the most powerful force in the Universe"},
+  {host:"@TheCaptainEli",date:"2026-12-26",text:"Elon Musk wrote yesterday that exponential growth is the most powerful force in the Universe."}],
+ "Solid state transformers":[
+  {host:"@drumrollDawg",date:"2026-12-30",text:"Solid state transformers are the future"},
+  {host:"@Siamaky",date:"2026-12-30",text:"Solid state transformers are the future of power electronics."},
+  {host:"@raketstar2",date:"2026-12-30",text:"Solid state transformers are the future"},
+  {host:"@RidgelineNate",date:"2026-12-30",text:"Solid state transformers are the future. Elon is right again."},
+  {host:"@Kjellberg",date:"2026-12-30",text:"Solid state transformers are the future!"},
+  {host:"@ambeecious",date:"2026-12-30",text:"Solid state transformers are the future"}]
+};
 const RULES=[
+ {name:"Solid state transformers",topic:"Energy",match:t=>/solid state transformers/.test(t)},
  {name:"Give Grok your hardest X",topic:"Open source AI",match:t=>/hardest (jobs|tasks|problems)/.test(t)},
  {name:"Grok Bot as employee",topic:"Open source AI",match:t=>/grok @bot|team of employees|your bots/.test(t)},
  {name:"Civilization scale",topic:"Space",match:t=>/civilization|moon|mars/.test(t)},
@@ -923,6 +945,9 @@ function flavor(copies){
 function nodesFor(meme){
   const list=meme.copies.map((p,i)=>({host:"@elonmusk",date:p.date,text:p.text,url:p.url,
     version:"copy",first:i===0,score:4,kind:i===0?"first copy":"copy "+i}));
+  if(OTHER_SPREAD[meme.name])
+    for(const t of OTHER_SPREAD[meme.name])list.push({host:t.host,date:t.date,text:t.text,url:"https://x.com/"+t.host.slice(1),
+      version:"tasks",first:false,score:5,kind:"posted a copy"});
   if(meme.name==="Give Grok your hardest X")
     for(const t of SPREAD)list.push({host:t.host,date:t.date,text:t.text,url:t.url,
       version:t.version,first:false,score:t.score,kind:t.kind+" the "+t.version+" version"});
@@ -973,7 +998,7 @@ function inspect(n){
     :n.version==="jobs"?"Carries the employee slogan for a closed product."
     :n.host==="@DancingCalf"?"Pushes back: humans should do the hardest tasks, good for my agency."
     :"Joking reaction. Openness neither argued nor opposed.";
-  el.innerHTML="<h2>"+n.host+"</h2><div class='meta'>"+n.date+" / "+n.kind+"</div>"+
+  el.innerHTML="<h2>"+n.host+"</h2><div class='meta'>"+n.date+" / "+n.kind+(FOLLOWERS[n.host]?" / "+FOLLOWERS[n.host]+" followers":"")+"</div>"+
     "<p class='txt'></p><p><span class='score'>"+n.score+"/10</span> <span class='meta'>toward free and accessible open source AI</span></p>"+
     "<p>"+why+"</p>"+(n.url?"<p><a href='"+n.url+"' target='_blank' rel='noopener'>Open the post</a></p>":"");
   el.querySelector(".txt").textContent=n.text||"(no text post)";
@@ -1018,11 +1043,11 @@ document.getElementById("play").addEventListener("click",e=>{
   },900);
 });
 function renderSuper(){
-  const rows=[{host:"@elonmusk",secondary:SPREAD.length,note:"13 other people posted copies after his Dec 25 to 28 posts"}]
-    .concat(SPREAD.map(t=>({host:t.host,secondary:0,note:"no copies of their copy found yet"})));
+  const rows=[{host:"@elonmusk",secondary:SPREAD.length,note:"13 other people posted copies after his posts. "+ELON_VIEWS+". Proven superspreader for this meme."}]
+    .concat(SPREAD.map(t=>({host:t.host,secondary:0,note:(FOLLOWERS[t.host]||"")+" followers. No copies of their copy found. Not a superspreader for this meme, on current evidence."})));
   document.getElementById("super").innerHTML=
    "<h2 style='font-size:15px;text-transform:uppercase;letter-spacing:.1em'>Who actually spreads it</h2>"+
-   "<p class='meta'>A superspreader is proven by copies that came after them, not by follower count alone. Follower counts and post views are being collected to divide copies by audience size. Until then, rank is by observed secondary copies only.</p>"+
+   "<p class='meta'>A superspreader is proven by copies that came after them, not by follower count alone. Follower counts collected Dec 30. Elon: 239.3M followers. Every other person here: under 11K. Copies came from his audience, not theirs.</p>"+
    "<table style='width:100%;border-collapse:collapse'>"+rows.map(r=>
      "<tr><td style='padding:6px 8px;border-bottom:1px solid var(--line)'><b>"+r.host+"</b></td>"+
      "<td style='padding:6px 8px;border-bottom:1px solid var(--line);text-align:right'><b>"+r.secondary+"</b> secondary copies</td>"+
