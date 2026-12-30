@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="build" content="8ce1057004">
+<meta name="build" content="3177b11471">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>MEME VECTOR LAB: identify, trace, and score meme variants</title>
 <meta name="description" content="Identify meme variants, trace which accounts spread them, measure infection characteristics, filter by topic, and score each account trace with Petri judge dimensions toward free and accessible open source AI.">
@@ -52,15 +52,16 @@ footer{margin-top:48px;border-top:1px solid var(--ink);padding-top:12px;color:va
 <h1>Meme Vector Lab<span class="dot">.</span></h1>
 <p class="sub">Identify variants. Trace who spread them. Measure infection. Filter by topic. Score each account against one goal: enable free and accessible open source AI.</p>
 <nav>
-<button data-view="registry">1 Variants</button>
-<button data-view="case" class="alt">2 Trace spread</button>
-<button data-view="accounts" class="alt">3 Accounts</button>
+<button data-view="registry">1 Browse memes</button>
+<button data-view="case" class="alt">2 Trace one meme</button>
+<button data-view="accounts" class="alt">3 People</button>
 <button data-view="model" class="alt">4 Model</button>
-<button data-view="method" class="alt">5 Method</button>
+<button data-view="method" class="alt">5 How it works</button>
 </nav>
 
 <section id="view-registry" class="view active">
-<h2>Identify: meme groups and variants</h2>
+<h2>Browse memes</h2>
+<p class="note">This table is the list of memes. Each row is one meme and its copies. Tap a row to see who spread it.</p>
 <p class="note">A variant is a cluster of near duplicate copies. Registry built from 40 posts by @elonmusk (Dec 25 to 30, 2026), clustered by shared phrasing, plus observed second hosts for the traced case. Tap a row to trace it.</p>
 <input id="variantSearch" type="search" placeholder="Search variants: name, topic, phenotype, host">
 <div class="chips" id="topicChips"></div>
@@ -73,8 +74,8 @@ footer{margin-top:48px;border-top:1px solid var(--ink);padding-top:12px;color:va
 </section>
 
 <section id="view-accounts" class="view">
-<h2>Accounts: traces of cognition, Petri scored</h2>
-<p class="note">Goal: enable free and accessible open source AI. Petri judge dimension, 1 to 10, evidence quoted or score caps at 5. Product promotion is not openness. Tap an account to read its trace.</p>
+<h2>People who spread memes</h2>
+<p class="note">Goal: enable free and accessible open source AI. Each person gets a score from 1 to 10 for how much their posts help free and accessible open source AI. The score needs quoted evidence or it caps at 5. Selling a closed product does not count as openness. Tap a person to read their posts.</p>
 <div id="accountList"></div>
 <div id="accountDetail"></div>
 </section>
@@ -97,6 +98,12 @@ footer{margin-top:48px;border-top:1px solid var(--ink);padding-top:12px;color:va
 </section>
 
 <section id="view-method" class="view">
+<h2>Words used on this page</h2>
+<p class="note"><b>Meme variant:</b> one meme and its near duplicate copies. Copies change a word here and there. That change is a mutation.</p>
+<p class="note"><b>Word flavor (phenotype):</b> what the words in a meme feel like. We count words from ten lists: good-feeling, bad-feeling, angry, sure-sounding, unsure, people, power, building, future, and danger words. "Bad-feeling words 1" means one word in the meme came from the bad-feeling list, words like bad, wrong, fake, corrupt. It describes the meme. It does not say the meme is bad.</p>
+<p class="note"><b>Host:</b> a person who posted the meme. One account counts as one person.</p>
+<p class="note"><b>Index case:</b> the first copy we found.</p>
+<p class="note"><b>Open AI score:</b> 1 to 10 for how much a person's posts help free and accessible open source AI, judged from quoted posts.</p>
 <h2>Method and limits</h2>
 <p class="note">psyLex (seanrife/psyLex) is the phenotypic assay: dictionary word counting that describes a variant, run unmodified in a sandbox with no network and no home directory. Hand built 139 entry dictionary, ten categories, not LIWC. Specimen: 40 posts, 379 words, 9.76% classified. Social 3.69% of words, future 2.64%, anger and threat zero.</p>
 <p class="note">Petri (Anthropic, open source, MIT) supplies the judge architecture: a written dimension, a trace, a 1 to 10 score with quoted evidence. Custom dimension file is in the repository. Scores here were judged by Emi applying that rubric, not by a Petri run against a model.</p>
@@ -950,10 +957,11 @@ function buildVariants(){
   return out;
 }
 const VARIANTS=buildVariants();
+const PLAIN={positive:"good-feeling words",negative:"bad-feeling words",anger:"angry words",certainty:"sure-sounding words",tentative:"unsure words",social:"people words",power:"power words",achievement:"building words",future:"future words",threat:"danger words"};
 function phenotype(copies){
   const c={};for(const p of copies)for(const[k,v]of Object.entries(p.counts))c[k]=(c[k]||0)+v;
   const top=Object.entries(c).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]).slice(0,3);
-  return top.length?top.map(([k,v])=>k+" "+v).join(", "):"no hits";
+  return top.length?top.map(([k,v])=>(PLAIN[k]||k)+" "+v).join(", "):"no hits";
 }
 function hostsOf(v){return v.name==="Give Grok your hardest X"?1+TRANSMISSION.length:1;}
 function characteristics(v){
@@ -989,7 +997,7 @@ function renderRegistry(){
     (!q||(v.name+" "+v.topic+" "+phenotype(v.copies)).toLowerCase().includes(q)));
   const el=document.getElementById("registry");
   if(!rows.length){el.innerHTML="<p class='note'>No variants match. Zero cases is a result.</p>";return;}
-  el.innerHTML="<table><thead><tr><th>Variant</th><th>Topic</th><th class='num'>Copies</th><th class='num'>Hosts</th><th>Seen</th><th>Phenotype</th></tr></thead><tbody>"+
+  el.innerHTML="<table><thead><tr><th>Variant</th><th>Topic</th><th class='num'>Copies</th><th class='num'>Hosts</th><th>Seen</th><th>Word flavor</th></tr></thead><tbody>"+
    rows.map(v=>{const c=characteristics(v);return "<tr class='clickable' data-i='"+VARIANTS.indexOf(v)+"'><td><b>"+v.name+"</b></td><td>"+v.topic+"</td><td class='num'>"+c.copies+"</td><td class='num'>"+c.hosts+"</td><td>"+v.copies[0].date.slice(5)+" to "+v.copies[v.copies.length-1].date.slice(5)+"</td><td>"+phenotype(v.copies)+"</td></tr>";}).join("")+
    "</tbody></table><p class='note'>Hosts above 1 means second hosts were sampled. Hosts of 1 means not sampled yet, not that nobody spread it.</p>";
   el.querySelectorAll("tr.clickable").forEach(r=>r.addEventListener("click",()=>{renderCase(+r.dataset.i);show("case");}));
@@ -1010,7 +1018,7 @@ function renderCase(i){
    "<div class='stat'><b>"+c.span+"d</b><span>observed span</span></div>"+
    "<div class='stat'><b>"+c.gen+"</b><span>days per generation</span></div>"+
    "<div class='stat'><b>"+c.offspring+"</b><span>secondary hosts</span></div></div>"+
-   "<p class='note'>Phenotype (psyLex): "+phenotype(v.copies)+". Infection rate needs an exposure denominator, not yet sampled, so none is claimed.</p>"+
+   "<p class='note'>Word flavor: "+phenotype(v.copies)+". Infection rate needs an exposure denominator, not yet sampled, so none is claimed.</p>"+
    "<h2>Lineage, index host @elonmusk</h2>";
   v.copies.forEach((p,idx)=>{
     const d=idx?wordDiff(v.copies[idx-1].text,p.text):null;
@@ -1070,7 +1078,7 @@ function accountScore(host){
 function renderAccounts(){
   const hosts=["@elonmusk",...TRANSMISSION.map(t=>t.host)];
   document.getElementById("accountList").innerHTML=
-   "<table><thead><tr><th>Account</th><th class='num'>Posts in trace</th><th class='num'>Petri score</th><th>Trend</th></tr></thead><tbody>"+
+   "<table><thead><tr><th>Account</th><th class='num'>Posts in trace</th><th class='num'>Open AI score</th><th>Trend</th></tr></thead><tbody>"+
    hosts.map(hst=>{const s=accountScore(hst);
      return "<tr class='clickable' data-host='"+hst+"'><td><b>"+hst+"</b></td><td class='num'>"+accountTrace(hst).length+"</td><td class='num'>"+s.score+"/10</td><td>"+s.trend+"</td></tr>";}).join("")+
    "</tbody></table>";
@@ -1080,10 +1088,10 @@ function renderAccounts(){
 function renderAccount(host){
   const s=accountScore(host),trace=accountTrace(host),el=document.getElementById("accountDetail");
   let h="<h2>Trace: "+host+"</h2><div class='stats'>"+
-   "<div class='stat'><b>"+s.score+"/10</b><span>Petri, open source AI goal</span></div>"+
+   "<div class='stat'><b>"+s.score+"/10</b><span>open AI score</span></div>"+
    "<div class='stat'><b>"+trace.length+"</b><span>posts in trace</span></div>"+
    "<div class='stat'><b>"+s.trend.split(",")[0]+"</b><span>trend</span></div></div>"+
-   "<p class='note'>Judge evidence: "+s.evidence+"</p>";
+   "<p class='note'>Why this score: "+s.evidence+"</p>";
   for(const p of trace){
     h+="<div class='post'><div class='meta'>"+p.date+(p.url?" / <a href='"+p.url+"' target='_blank' rel='noopener'>post</a>":"")+"</div><p class='atext'></p></div>";
   }
