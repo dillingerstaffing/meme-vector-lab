@@ -1031,7 +1031,7 @@ function buildVariants(){
   const variants = [];
   for(const rule of VARIANT_RULES){
     const copies = SPECIMEN.per_post
-      .filter(p=>rule.match(p.text.toLowerCase()))
+      .filter(p=>!used.has(p.url) && rule.match(p.text.toLowerCase()))
       .sort((a,b)=>a.date.localeCompare(b.date));
     copies.forEach(p=>used.add(p.url));
     if(copies.length) variants.push({name:rule.name, topic:rule.topic, copies});
