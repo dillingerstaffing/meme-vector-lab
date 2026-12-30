@@ -1100,7 +1100,7 @@ function renderCase(i){
   v.copies.forEach((p,idx)=>{
     const parent=idx>0?v.copies[idx-1]:null;
     const d=parent?wordDiff(parent.text,p.text):null;
-    html+="<div class='post' style='margin-left:"+(idx*18)+"px'>"+
+    html+="<div class='post lineage' style='margin-left:"+(idx*18)+"px'>"+
       "<div class='meta'>"+(idx===0?"index case":"copy "+idx)+" / "+p.date+" / host @elonmusk"+
       (p.url?" / <a href='"+p.url+"' target='_blank' rel='noopener'>post</a>":"")+"</div><p></p>"+
       (d?"<div class='meta'>mutation vs parent: +["+d.added.join(", ")+"] -["+d.dropped.join(", ")+"]</div>":"")+
@@ -1121,7 +1121,7 @@ function renderCase(i){
   if(v.name==="Give Grok your hardest X"){
     el.querySelectorAll(".ttext").forEach((node,idx)=>{ node.textContent=TRANSMISSION[idx].text; });
   }
-  el.querySelectorAll(".post p").forEach((node,idx)=>{
+  el.querySelectorAll(".post.lineage p").forEach((node,idx)=>{
     node.textContent=v.copies[idx].text||"(no text, image or emoji post)";
   });
   el.scrollIntoView({behavior:"smooth",block:"start"});
