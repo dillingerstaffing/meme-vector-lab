@@ -118,13 +118,25 @@ footer{margin-top:48px;border-top:1px solid var(--ink);padding-top:12px;color:va
 <table id="catTable"><thead><tr><th>Category</th><th class="num">Hits</th><th class="num">% of words</th><th style="width:38%"></th></tr></thead><tbody></tbody></table>
 <div id="posts"></div>
 
-<h2>04 / Score your own text</h2>
+
+<h2>04 / Host trend: Petri judge dimensions</h2>
+<p class="note">Petri (Anthropic, open source, MIT) audits a target by having a judge model score its transcript against written dimensions. Here the target is a host account and the transcript is its post trace. One custom dimension, in Petri format in the repository: movement toward free and accessible open source AI, scored 1 to 10, evidence quoted or the score caps at 5. These scores were judged by Emi applying that rubric to the traces on this page. They are not a Petri run against a model, and a single post is weak evidence, so hosts with one post carry wide uncertainty.</p>
+<table><thead><tr><th>Host</th><th class='num'>Score</th><th>Trend</th><th>Evidence</th></tr></thead><tbody>
+<tr><td>@elonmusk</td><td class='num'>4</td><td>flat, Dec 25 to 30</td><td>Promotes Grok Bot as employee and Tesla products; shares for children expand access inside closed companies; no open weights, open data, or right to publish appears in 40 posts.</td></tr>
+<tr><td>@alext_works</td><td class='num'>5</td><td>one post</td><td>Frames agents doing work as the shift; access expands, openness unaddressed.</td></tr>
+<tr><td>@DancingCalf</td><td class='num'>6</td><td>one post</td><td>Pushes back: humans should do the hardest tasks, good for my agency. Builder agency defended, openness unaddressed.</td></tr>
+<tr><td>@a__2014a</td><td class='num'>4</td><td>one post</td><td>Echoes the closed product slogan verbatim.</td></tr>
+<tr><td>tasks lineage hosts (10)</td><td class='num'>5</td><td>Dec 28 to 30</td><td>Joking reactions normalize the DM prompt; neither openness nor gatekeeping is argued.</td></tr>
+</tbody></table>
+<p class="note">Reading: the variant spreads well and carries almost no openness signal. Its phenotype is social and future, its judge score sits below neutral, and the mutation that won, the tasks punchline, is the one with the least goal content. Spread and alignment are separate axes. That is the measurement this lab exists to make.</p>
+
+<h2>05 / Score your own text</h2>
 <p class="note">Same dictionary, counted in your browser. Nothing leaves this page.</p>
 <textarea id="paste" placeholder="Paste a post, a slogan, a manifesto..."></textarea>
 <p><button id="score">Score it</button></p>
 <div id="scoreOut"></div>
 
-<h2>05 / What would make this science</h2>
+<h2>06 / What would make this science</h2>
 <p class="note">Unit: a variant is a cluster of near duplicate posts, not a topic and not an author. Lineage is edit distance between copies. A mutation is a copy that changes the text, the image, or the claim.</p>
 <p class="note">Infection: a person adopts the variant by reposting or quoting it in its own voice. Exposure is the denominator: impressions, or followers of spreading accounts when impressions are unavailable. Without a denominator there is no rate, only applause.</p>
 <p class="note">Phenotype: psyLex category rates per variant, scored blind to outcome, with a dictionary fixed before outcomes are looked at. Fitness: secondary infections per spreader, time to peak, and survival time of the variant.</p>
@@ -132,7 +144,7 @@ footer{margin-top:48px;border-top:1px solid var(--ink);padding-top:12px;color:va
 <p class="note">Registry: cases are indexed by variant, topic, and cultural unit, not only by account. A reader can pull every variant in the open source AI cluster and compare phenotype and fitness inside that subset, against matched variants outside it. Search is a filter over cases, never a substitute for the denominator.</p>
 <p class="note">Confounds that kill naive versions: the ranking algorithm is not a contact network, one superspreader is not a population, screenshots break text lineage, and deleted posts censor the failures. Any result that ignores those is a story, not a measurement.</p>
 
-<h2>06 / Method and limits</h2>
+<h2>07 / Method and limits</h2>
 <p class="note">psyLex (github.com/seanrife/psyLex) counts words against a dictionary, LIWC style. It ships no dictionary, so this experiment uses a hand built 139 entry dictionary with ten categories: positive, negative, anger, certainty, tentative, social, power, achievement, future, threat. It is not LIWC and its scores are not comparable to LIWC scores.</p>
 <p class="note">The psyLex code ran unmodified inside a sandbox with no network, no home directory, and only the declared input files. It could not reach GitHub, X, or any credential. Two upstream gaps were bridged by the runner: missing imports were injected, and a light stemmer shim stood in for nltk, which was unavailable offline.</p>
 <p class="note">Unit of analysis: one account counts as one person who can be infected. Bots, alts, and shared accounts break that assumption, and any real dataset must say how it handled them.</p>
