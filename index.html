@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="build" content="cd80e9a9d9">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>MEME VECTOR LAB: meme spread, modeled like a pathogen</title>
 <meta name="description" content="An experiment: model a meme variant spreading through a population with SIR dynamics, and score real posts with psyLex dictionary counting run in a sandbox.">
@@ -152,6 +154,18 @@ footer{margin-top:48px;border-top:1px solid var(--ink);padding-top:12px;color:va
 
 <footer>Built as an experiment. Source data and dictionary are in the repository. No tracking.</footer>
 </main>
+<script>
+(function(){
+  var mine=document.querySelector('meta[name="build"]').content;
+  fetch(location.pathname+"?cb="+Date.now(),{cache:"no-store"}).then(r=>r.text()).then(t=>{
+    var m=t.match(/name="build" content="([a-f0-9]+)"/);
+    if(m && m[1]!==mine && !sessionStorage.getItem("mvl-reloaded")){
+      sessionStorage.setItem("mvl-reloaded","1");
+      location.replace(location.pathname+"?v="+m[1]);
+    }
+  }).catch(()=>{});
+})();
+</script>
 <script>
 "use strict";
 const DICT = {"absolutely": ["certainty"], "achiev*": ["achievement"], "afraid": ["negative", "threat"], "ai": ["achievement", "future"], "all": ["certainty"], "almost": ["tentative"], "always": ["certainty"], "amazing": ["positive"], "america*": ["social"], "anger": ["anger"], "angry": ["anger"], "approx*": ["tentative"], "attack*": ["threat"], "bad": ["negative"], "ban*": ["anger", "power"], "beautiful": ["positive"], "believe": ["tentative"], "best": ["positive"], "billion*": ["power"], "build*": ["achievement"], "censor*": ["anger", "power"], "certain*": ["certainty"], "clearly": ["certainty"], "collapse*": ["threat"], "coming": ["future"], "companies": ["power"], "company": ["power"], "control*": ["power"], "cool": ["positive"], "corrupt*": ["negative", "anger", "power"], "could": ["tentative"], "court*": ["power"], "crazy": ["negative"], "create*": ["achievement"], "crisis": ["threat"], "danger*": ["threat"], "death": ["threat"], "destroy*": ["threat"], "die*": ["threat"], "disaster": ["negative", "threat"], "disgust*": ["anger"], "dumb": ["negative", "anger"], "election*": ["social", "power"], "emergency": ["threat"], "engineer*": ["achievement"], "every": ["certainty"], "everyone": ["social"], "evil": ["negative", "anger", "threat"], "exactly": ["certainty"], "fact": ["certainty"], "facts": ["certainty"], "fail*": ["negative"], "fake": ["negative", "anger"], "family": ["social"], "fear": ["negative", "threat"], "force*": ["power"], "fraud*": ["negative", "anger"], "free": ["positive", "power"], "freedom": ["positive", "power"], "friend*": ["social"], "fun": ["positive"], "furious": ["anger"], "future": ["future"], "goal*": ["achievement"], "good": ["positive"], "government": ["power"], "great": ["positive"], "guess": ["tentative"], "happy": ["positive"], "hate": ["negative", "anger"], "hope*": ["positive", "future"], "human*": ["social"], "impossible": ["certainty"], "indeed": ["certainty"], "inevitabl*": ["certainty", "future"], "insane": ["negative"], "kill*": ["threat"], "launch*": ["achievement", "future"], "law*": ["power"], "leader*": ["power"], "lie*": ["negative", "anger"], "likely": ["tentative"], "love": ["positive"], "mars": ["achievement", "future"], "maybe": ["tentative"], "media": ["power"], "might": ["tentative"], "money": ["power"], "must": ["certainty"], "never": ["certainty"], "next": ["future"], "nice": ["positive"], "none": ["certainty"], "obviously": ["certainty"], "outrage*": ["anger"], "pathetic": ["negative", "anger"], "people": ["social"], "perhaps": ["tentative"], "plan*": ["future", "achievement"], "power*": ["power"], "president": ["power"], "probably": ["tentative"], "problem*": ["negative"], "public": ["social"], "regulat*": ["power"], "rich": ["power"], "rocket*": ["achievement"], "roughly": ["tentative"], "sad": ["negative"], "scam": ["negative", "anger"], "seem*": ["tentative"], "shame*": ["anger"], "ship*": ["achievement"], "soon": ["future"], "stupid": ["negative", "anger"], "success*": ["positive", "achievement"], "tax*": ["power"], "technology": ["achievement"], "terrible": ["negative"], "thank*": ["positive", "social"], "them": ["social"], "they": ["social"], "think": ["tentative"], "threat*": ["threat"], "tomorrow": ["future"], "true": ["positive", "certainty"], "truth": ["positive", "certainty"], "us": ["social"], "vote*": ["social", "power"], "war": ["threat"], "we": ["social"], "will": ["future"], "win*": ["positive", "achievement"], "work*": ["achievement"], "world": ["social"], "worst": ["negative"], "wrong": ["negative"], "year*": ["future"], "you": ["social"]};
