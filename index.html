@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="build" content="294546300e">
+<meta name="build" content="f0a6067840">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>MEME VECTOR LAB</title>
 <meta name="description" content="A tool to browse memes, watch them spread person to person, and score people toward free and accessible open source AI.">
@@ -49,6 +49,7 @@ footer{margin-top:28px;color:var(--muted);font-size:13px}
 <input id="q" type="search" placeholder="Search memes or people">
 <select id="topic"><option>All topics</option></select>
 </div>
+<p class="meta" style="margin:12px 0 0"><b>Pick a meme.</b> A meme is the pattern that gets copied, like a tune. A post is one person singing it once. The buttons are memes. The dots are posts.</p>
 <div class="memeList" id="memeList"></div>
 <canvas id="stage" width="880" height="520"></canvas>
 <div class="legend">
@@ -960,7 +961,7 @@ function draw(){
   const jobs=nodes.filter(n=>n.version==="jobs").length;
   const tasks=nodes.filter(n=>n.version==="tasks").length;
   document.getElementById("stats").innerHTML=
-    stat(nodes.length,"copies shown")+stat(people,"people")+stat(jobs,"jobs version")+
+    stat(nodes.length,"posts shown")+stat(people,"people")+stat(jobs,"jobs version")+
     stat(tasks,"tasks version")+stat(flavor(meme.copies),"word flavor");
 }
 function stat(v,l){return "<div class='stat'><b>"+v+"</b><span>"+l+"</span></div>";}
@@ -993,7 +994,7 @@ function renderList(){
     if(q&&!(m.name+" "+m.topic).toLowerCase().includes(q)&&
        !SPREAD.some(t=>t.host.toLowerCase().includes(q)&&m.name==="Give Grok your hardest X"))return;
     const b=document.createElement("button");
-    b.textContent=m.name+" ("+m.copies.length+")";
+    b.textContent=m.name+" · "+m.copies.length+" posts";
     b.className=i===current?"on":"alt";
     b.addEventListener("click",()=>{current=i;selected=null;renderList();draw();
       const all=nodesFor(m);inspect(all[0]);});
