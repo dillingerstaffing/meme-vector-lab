@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="build" content="be802e3b34">
+<meta name="build" content="79a91d2399">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>MEME VECTOR LAB: identify, trace, and score meme variants</title>
 <meta name="description" content="Identify meme variants, trace which accounts spread them, measure infection characteristics, filter by topic, and score each account trace with Petri judge dimensions toward free and accessible open source AI.">
@@ -1082,8 +1082,8 @@ function accountTrace(host){
   return TRANSMISSION.filter(t=>t.host===host).map(t=>({date:t.date,text:t.text,url:t.url}));
 }
 function accountScore(host){
-  if(host==="@elonmusk")return{score:4,trend:"flat, Dec 25 to 30",
-    evidence:"Promotes Grok Bot as employee and Tesla products. Shares for children expand access inside closed companies. No open weights, open data, or right to publish in 40 posts."};
+  if(host==="@elonmusk")return{score:4,trend:"4 this week, 6 long trace",
+    evidence:"This week: promotes Grok Bot as employee and Tesla products, no open weights or right to publish in 40 posts, score 4. Long trace: xAI released Grok-1 weights and architecture under Apache 2.0 in March 2024, and he sued OpenAI over abandoning open research. Against that: no training data or training code in the release, and later Grok models stayed closed. Long trace score 6. A six day window cannot see a weights release. Actions off the post trace are evidence too, and this page now says so."};
   const t=TRANSMISSION.find(x=>x.host===host);
   return{score:t.score,trend:"one post, wide uncertainty",
     evidence:t.lineage==="jobs"?"Carries the employee framing for a closed product.":"Joking reaction to the DM prompt; openness neither argued nor opposed."+
