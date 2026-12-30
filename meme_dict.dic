@@ -1,0 +1,151 @@
+%
+1	positive
+2	negative
+3	anger
+4	certainty
+5	tentative
+6	social
+7	power
+8	achievement
+9	future
+10	threat
+%
+absolutely	4
+achiev*	8
+afraid	2	10
+ai	8	9
+all	4
+almost	5
+always	4
+amazing	1
+america*	6
+anger	3
+angry	3
+approx*	5
+attack*	10
+bad	2
+ban*	3	7
+beautiful	1
+believe	5
+best	1
+billion*	7
+build*	8
+censor*	3	7
+certain*	4
+clearly	4
+collapse*	10
+coming	9
+companies	7
+company	7
+control*	7
+cool	1
+corrupt*	2	3	7
+could	5
+court*	7
+crazy	2
+create*	8
+crisis	10
+danger*	10
+death	10
+destroy*	10
+die*	10
+disaster	2	10
+disgust*	3
+dumb	2	3
+election*	6	7
+emergency	10
+engineer*	8
+every	4
+everyone	6
+evil	2	3	10
+exactly	4
+fact	4
+facts	4
+fail*	2
+fake	2	3
+family	6
+fear	2	10
+force*	7
+fraud*	2	3
+free	1	7
+freedom	1	7
+friend*	6
+fun	1
+furious	3
+future	9
+goal*	8
+good	1
+government	7
+great	1
+guess	5
+happy	1
+hate	2	3
+hope*	1	9
+human*	6
+impossible	4
+indeed	4
+inevitabl*	4	9
+insane	2
+kill*	10
+launch*	8	9
+law*	7
+leader*	7
+lie*	2	3
+likely	5
+love	1
+mars	8	9
+maybe	5
+media	7
+might	5
+money	7
+must	4
+never	4
+next	9
+nice	1
+none	4
+obviously	4
+outrage*	3
+pathetic	2	3
+people	6
+perhaps	5
+plan*	9	8
+power*	7
+president	7
+probably	5
+problem*	2
+public	6
+regulat*	7
+rich	7
+rocket*	8
+roughly	5
+sad	2
+scam	2	3
+seem*	5
+shame*	3
+ship*	8
+soon	9
+stupid	2	3
+success*	1	8
+tax*	7
+technology	8
+terrible	2
+thank*	1	6
+them	6
+they	6
+think	5
+threat*	10
+tomorrow	9
+true	1	4
+truth	1	4
+us	6
+vote*	6	7
+war	10
+we	6
+will	9
+win*	1	8
+work*	8
+world	6
+worst	2
+wrong	2
+year*	9
+you	6

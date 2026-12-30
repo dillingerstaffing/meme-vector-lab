@@ -1,0 +1,795 @@
+{
+  "tool": "psyLex (seanrife/psyLex), run unmodified in sandbox",
+  "dictionary": "meme_dict.dic, hand built for this experiment, not LIWC",
+  "stemmer": "light suffix stripper shim, nltk unavailable offline",
+  "posts": 40,
+  "total_words": 379,
+  "classified_words": 37,
+  "classified_pct": 9.76,
+  "category_counts": {
+    "positive": 4,
+    "negative": 1,
+    "anger": 0,
+    "certainty": 3,
+    "tentative": 2,
+    "social": 14,
+    "power": 2,
+    "achievement": 4,
+    "future": 10,
+    "threat": 0
+  },
+  "category_pct_of_words": {
+    "positive": 1.06,
+    "negative": 0.26,
+    "anger": 0.0,
+    "certainty": 0.79,
+    "tentative": 0.53,
+    "social": 3.69,
+    "power": 0.53,
+    "achievement": 1.06,
+    "future": 2.64,
+    "threat": 0.0
+  },
+  "per_post": [
+    {
+      "date": "2026-12-30",
+      "url": "https://x.com/elonmusk/status/2138278341236985977",
+      "text": "Solid state transformers are the future",
+      "words": 6,
+      "classified": 1,
+      "counts": {
+        "positive": 0,
+        "negative": 0,
+        "anger": 0,
+        "certainty": 0,
+        "tentative": 0,
+        "social": 0,
+        "power": 0,
+        "achievement": 0,
+        "future": 1,
+        "threat": 0
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "url": "https://x.com/elonmusk/status/2138278006237835643",
+      "text": "Physics is simply discovering the compression/decompression formulas for the Universe",
+      "words": 11,
+      "classified": 0,
+      "counts": {
+        "positive": 0,
+        "negative": 0,
+        "anger": 0,
+        "certainty": 0,
+        "tentative": 0,
+        "social": 0,
+        "power": 0,
+        "achievement": 0,
+        "future": 0,
+        "threat": 0
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "url": "https://x.com/elonmusk/status/2138276671379890615",
+      "text": "Will adjust terms of service, so people can travel with their pets, whether or not they are service animals. People still own the outcome of leaving the Cybercab clean, but it is important to be able to travel with your pets.",
+      "words": 41,
+      "classified": 4,
+      "counts": {
+        "positive": 0,
+        "negative": 0,
+        "anger": 0,
+        "certainty": 0,
+        "tentative": 0,
+        "social": 3,
+        "power": 0,
+        "achievement": 0,
+        "future": 1,
+        "threat": 0
+      }
+    },
+    {
+      "date": "2026-12-29",
+      "url": "https://x.com/elonmusk/status/2138088310027563104",
+      "text": "Join us!",
+      "words": 2,
+      "classified": 1,
+      "counts": {
+        "positive": 0,
+        "negative": 0,
+        "anger": 0,
+        "certainty": 0,
+        "tentative": 0,
+        "social": 1,
+        "power": 0,
+        "achievement": 0,
+        "future": 0,
+        "threat": 0
+      }
+    },
+    {
+      "date": "2026-12-29",
+      "url": "https://x.com/elonmusk/status/2138060567381979382",
+      "text": "Important to have Internet & GPS for the Moon civilization!",
+      "words": 9,
+      "classified": 0,
+      "counts": {
+        "positive": 0,
+        "negative": 0,
+        "anger": 0,
+        "certainty": 0,
+        "tentative": 0,
+        "social": 0,
+        "power": 0,
+        "achievement": 0,
+        "future": 0,
+        "threat": 0
+      }
+    },
+    {
+      "date": "2026-12-29",
+      "url": "https://x.com/elonmusk/status/2137999549847781398",
+      "text": "X is growing super fast!",
+      "words": 5,
+      "classified": 0,
+      "counts": {
+        "positive": 0,
+        "negative": 0,
+        "anger": 0,
+        "certainty": 0,
+        "tentative": 0,
+        "social": 0,
+        "power": 0,
+        "achievement": 0,
+        "future": 0,
+        "threat": 0
+      }
+    },
+    {
+      "date": "2026-12-29",
+      "url": "https://x.com/elonmusk/status/2137999430773039559",
+      "text": "True",
+      "words": 1,
+      "classified": 1,
+      "counts": {
+        "positive": 1,
+        "negative": 0,
+        "anger": 0,
+        "certainty": 1,
+        "tentative": 0,
+        "social": 0,
+        "power": 0,
+        "achievement": 0,
+        "future": 0,
+        "threat": 0
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "url": "https://x.com/elonmusk/status/2137712035587371094",
+      "text": "Best year ever",
+      "words": 3,
+      "classified": 2,
+      "counts": {
+        "positive": 1,
+        "negative": 0,
+        "anger": 0,
+        "certainty": 0,
+        "tentative": 0,
+        "social": 0,
+        "power": 0,
+        "achievement": 0,
+        "future": 1,
+        "threat": 0
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "url": "https://x.com/elonmusk/status/2137710156620169245",
+      "text": "This is the way to advertise",
+      "words": 6,
+      "classified": 0,
+      "counts": {
+        "positive": 0,
+        "negative": 0,
+        "anger": 0,
+        "certainty": 0,
+        "tentative": 0,
+        "social": 0,
+        "power": 0,
+        "achievement": 0,
+        "future": 0,
+        "threat": 0
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "url": "https://x.com/elonmusk/status/2137708650168992166",
+      "text": "This is somehow not parody",
+      "words": 5,
+      "classified": 0,
+      "counts": {
+        "positive": 0,
+        "negative": 0,
+        "anger": 0,
+        "certainty": 0,
+        "tentative": 0,
+        "social": 0,
+        "power": 0,
+        "achievement": 0,
+        "future": 0,
+        "threat": 0
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "url": "https://x.com/elonmusk/status/2137704620017512588",
+      "text": "Motor Trend on Tesla FSD",
+      "words": 5,
+      "classified": 0,
+      "counts": {
+        "positive": 0,
+        "negative": 0,
+        "anger": 0,
+        "certainty": 0,
+        "tentative": 0,
+        "social": 0,
+        "power": 0,
+        "achievement": 0,
+        "future": 0,
+        "threat": 0
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "url": "https://x.com/elonmusk/status/2137699559123918863",
+      "text": "It is that good",
+      "words": 4,
+      "classified": 1,
+      "counts": {
+        "positive": 1,
+        "negative": 0,
+        "anger": 0,
+        "certainty": 0,
+        "tentative": 0,
+        "social": 0,
+        "power": 0,
+        "achievement": 0,
+        "future": 0,
+        "threat": 0
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "url": "https://x.com/elonmusk/status/2137586762100748749",
+      "text": "There will come a point where the cost to deliver a kg of payload to orbit will be lower than the cost to send a kg via air freight halfway around the Earth",
+      "words": 33,
+      "classified": 2,
+      "counts": {
+        "positive": 0,
+        "negative": 0,
+        "anger": 0,
+        "certainty": 0,
+        "tentative": 0,
+        "social": 0,
+        "power": 0,
+        "achievement": 0,
+        "future": 2,
+        "threat": 0
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "url": "https://x.com/elonmusk/status/2137544360115737053",
+      "text": "Grok @Bot",
+      "words": 2,
+      "classified": 0,
+      "counts": {
+        "positive": 0,
+        "negative": 0,
+        "anger": 0,
+        "certainty": 0,
+        "tentative": 0,
+        "social": 0,
+        "power": 0,
+        "achievement": 0,
+        "future": 0,
+        "threat": 0
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "url": "https://x.com/elonmusk/status/2137538405051535698",
+      "text": "Starship will enable massive, industrial scale activity on the Moon and Mars",
+      "words": 12,
+      "classified": 2,
+      "counts": {
+        "positive": 0,
+        "negative": 0,
+        "anger": 0,
+        "certainty": 0,
+        "tentative": 0,
+        "social": 0,
+        "power": 0,
+        "achievement": 1,
+        "future": 2,
+        "threat": 0
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "url": "https://x.com/elonmusk/status/2137581132069699832",
+      "text": "Big photon counters in space would tell us a lot",
+      "words": 10,
+      "classified": 1,
+      "counts": {
+        "positive": 0,
+        "negative": 0,
+        "anger": 0,
+        "certainty": 0,
+        "tentative": 0,
+        "social": 1,
+        "power": 0,
+        "achievement": 0,
+        "future": 0,
+        "threat": 0
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "url": "https://x.com/elonmusk/status/2137530153369145788",
+      "text": "lol",
+      "words": 1,
+      "classified": 0,
+      "counts": {
+        "positive": 0,
+        "negative": 0,
+        "anger": 0,
+        "certainty": 0,
+        "tentative": 0,
+        "social": 0,
+        "power": 0,
+        "achievement": 0,
+        "future": 0,
+        "threat": 0
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "url": "https://x.com/elonmusk/status/2137420498883756352",
+      "text": "Souper Intelligence",
+      "words": 2,
+      "classified": 0,
+      "counts": {
+        "positive": 0,
+        "negative": 0,
+        "anger": 0,
+        "certainty": 0,
+        "tentative": 0,
+        "social": 0,
+        "power": 0,
+        "achievement": 0,
+        "future": 0,
+        "threat": 0
+      }
+    },
+    {
+      "date": "2026-12-28",
+      "url": "https://x.com/elonmusk/status/2137416651914317937",
+      "text": "Give Grok @Bot your hardest jobs",
+      "words": 6,
+      "classified": 0,
+      "counts": {
+        "positive": 0,
+        "negative": 0,
+        "anger": 0,
+        "certainty": 0,
+        "tentative": 0,
+        "social": 0,
+        "power": 0,
+        "achievement": 0,
+        "future": 0,
+        "threat": 0
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "url": "https://x.com/elonmusk/status/2137399881270530067",
+      "text": "grok",
+      "words": 1,
+      "classified": 0,
+      "counts": {
+        "positive": 0,
+        "negative": 0,
+        "anger": 0,
+        "certainty": 0,
+        "tentative": 0,
+        "social": 0,
+        "power": 0,
+        "achievement": 0,
+        "future": 0,
+        "threat": 0
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "url": "https://x.com/elonmusk/status/2137336522651414540",
+      "text": "Interesting",
+      "words": 1,
+      "classified": 0,
+      "counts": {
+        "positive": 0,
+        "negative": 0,
+        "anger": 0,
+        "certainty": 0,
+        "tentative": 0,
+        "social": 0,
+        "power": 0,
+        "achievement": 0,
+        "future": 0,
+        "threat": 0
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "url": "https://x.com/elonmusk/status/2137246492700094800",
+      "text": "Grok @Bot can use Grok Build",
+      "words": 6,
+      "classified": 1,
+      "counts": {
+        "positive": 0,
+        "negative": 0,
+        "anger": 0,
+        "certainty": 0,
+        "tentative": 0,
+        "social": 0,
+        "power": 0,
+        "achievement": 1,
+        "future": 0,
+        "threat": 0
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "url": "https://x.com/elonmusk/status/2137222271701803141",
+      "text": "Starlink gives you Internet anywhere on Earth",
+      "words": 7,
+      "classified": 1,
+      "counts": {
+        "positive": 0,
+        "negative": 0,
+        "anger": 0,
+        "certainty": 0,
+        "tentative": 0,
+        "social": 1,
+        "power": 0,
+        "achievement": 0,
+        "future": 0,
+        "threat": 0
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "url": "https://x.com/elonmusk/status/2137083754195644885",
+      "text": "So it will go",
+      "words": 4,
+      "classified": 1,
+      "counts": {
+        "positive": 0,
+        "negative": 0,
+        "anger": 0,
+        "certainty": 0,
+        "tentative": 0,
+        "social": 0,
+        "power": 0,
+        "achievement": 0,
+        "future": 1,
+        "threat": 0
+      }
+    },
+    {
+      "date": "2026-12-27",
+      "url": "https://x.com/elonmusk/status/2137053194534478130",
+      "text": "Yes",
+      "words": 1,
+      "classified": 0,
+      "counts": {
+        "positive": 0,
+        "negative": 0,
+        "anger": 0,
+        "certainty": 0,
+        "tentative": 0,
+        "social": 0,
+        "power": 0,
+        "achievement": 0,
+        "future": 0,
+        "threat": 0
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "url": "https://x.com/elonmusk/status/2137041213614137374",
+      "text": "27 more Starlink satellites added to the constellation",
+      "words": 8,
+      "classified": 0,
+      "counts": {
+        "positive": 0,
+        "negative": 0,
+        "anger": 0,
+        "certainty": 0,
+        "tentative": 0,
+        "social": 0,
+        "power": 0,
+        "achievement": 0,
+        "future": 0,
+        "threat": 0
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "url": "https://x.com/elonmusk/status/2137039826394497513",
+      "text": "Yeah!",
+      "words": 1,
+      "classified": 0,
+      "counts": {
+        "positive": 0,
+        "negative": 0,
+        "anger": 0,
+        "certainty": 0,
+        "tentative": 0,
+        "social": 0,
+        "power": 0,
+        "achievement": 0,
+        "future": 0,
+        "threat": 0
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "url": "https://x.com/elonmusk/status/2137009519335182585",
+      "text": "As soon as possible, SpaceX will transfer 2 shares to every child in America whose account was claimed after the initial transfer happened last week",
+      "words": 25,
+      "classified": 4,
+      "counts": {
+        "positive": 0,
+        "negative": 0,
+        "anger": 0,
+        "certainty": 1,
+        "tentative": 0,
+        "social": 1,
+        "power": 0,
+        "achievement": 0,
+        "future": 2,
+        "threat": 0
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "url": "https://x.com/elonmusk/status/2136952730593948051",
+      "text": "Give Grok @Bot your hardest tasks",
+      "words": 6,
+      "classified": 0,
+      "counts": {
+        "positive": 0,
+        "negative": 0,
+        "anger": 0,
+        "certainty": 0,
+        "tentative": 0,
+        "social": 0,
+        "power": 0,
+        "achievement": 0,
+        "future": 0,
+        "threat": 0
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "url": "https://x.com/elonmusk/status/2136951657540014199",
+      "text": "You can do this in your Tesla",
+      "words": 7,
+      "classified": 1,
+      "counts": {
+        "positive": 0,
+        "negative": 0,
+        "anger": 0,
+        "certainty": 0,
+        "tentative": 0,
+        "social": 1,
+        "power": 0,
+        "achievement": 0,
+        "future": 0,
+        "threat": 0
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "url": "https://x.com/elonmusk/status/2136883838664200474",
+      "text": "Join the SpaceX super intelligence team and help build towards a K3 civilization! We still believe in hiring junior engineers who have demonstrated exceptional ability.",
+      "words": 25,
+      "classified": 4,
+      "counts": {
+        "positive": 0,
+        "negative": 0,
+        "anger": 0,
+        "certainty": 0,
+        "tentative": 1,
+        "social": 1,
+        "power": 0,
+        "achievement": 2,
+        "future": 0,
+        "threat": 0
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "url": "https://x.com/elonmusk/status/2136872354425024760",
+      "text": "Try the latest Tesla self-driving software!",
+      "words": 7,
+      "classified": 0,
+      "counts": {
+        "positive": 0,
+        "negative": 0,
+        "anger": 0,
+        "certainty": 0,
+        "tentative": 0,
+        "social": 0,
+        "power": 0,
+        "achievement": 0,
+        "future": 0,
+        "threat": 0
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "url": "https://x.com/elonmusk/status/2136871325927125203",
+      "text": "Use your Grok @Bot like a team of employees with specific roles",
+      "words": 12,
+      "classified": 0,
+      "counts": {
+        "positive": 0,
+        "negative": 0,
+        "anger": 0,
+        "certainty": 0,
+        "tentative": 0,
+        "social": 0,
+        "power": 0,
+        "achievement": 0,
+        "future": 0,
+        "threat": 0
+      }
+    },
+    {
+      "date": "2026-12-26",
+      "url": "https://x.com/elonmusk/status/2136754199035625669",
+      "text": "You can now talk to your Tesla as if you had a professional chauffeur",
+      "words": 14,
+      "classified": 2,
+      "counts": {
+        "positive": 0,
+        "negative": 0,
+        "anger": 0,
+        "certainty": 0,
+        "tentative": 0,
+        "social": 2,
+        "power": 0,
+        "achievement": 0,
+        "future": 0,
+        "threat": 0
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "url": "https://x.com/elonmusk/status/2136618679265804741",
+      "text": "Give Grok @Bot your hardest problems and think of your Bots like you just hired super smart, dedicated employees, not chatbots",
+      "words": 21,
+      "classified": 3,
+      "counts": {
+        "positive": 0,
+        "negative": 1,
+        "anger": 0,
+        "certainty": 0,
+        "tentative": 1,
+        "social": 1,
+        "power": 0,
+        "achievement": 0,
+        "future": 0,
+        "threat": 0
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "url": "https://x.com/elonmusk/status/2136610716605878511",
+      "text": "SpaceX team has significantly improved power usage of training compute for each successive training run",
+      "words": 15,
+      "classified": 1,
+      "counts": {
+        "positive": 0,
+        "negative": 0,
+        "anger": 0,
+        "certainty": 0,
+        "tentative": 0,
+        "social": 0,
+        "power": 1,
+        "achievement": 0,
+        "future": 0,
+        "threat": 0
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "url": "https://x.com/elonmusk/status/2136573696277975253",
+      "text": "True :)",
+      "words": 1,
+      "classified": 1,
+      "counts": {
+        "positive": 1,
+        "negative": 0,
+        "anger": 0,
+        "certainty": 1,
+        "tentative": 0,
+        "social": 0,
+        "power": 0,
+        "achievement": 0,
+        "future": 0,
+        "threat": 0
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "url": "https://x.com/elonmusk/status/2136519047244341643",
+      "text": "",
+      "words": 0,
+      "classified": 0,
+      "counts": {
+        "positive": 0,
+        "negative": 0,
+        "anger": 0,
+        "certainty": 0,
+        "tentative": 0,
+        "social": 0,
+        "power": 0,
+        "achievement": 0,
+        "future": 0,
+        "threat": 0
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "url": "https://x.com/elonmusk/status/2136514383354511629",
+      "text": "Exponential growth is the most powerful force in the Universe",
+      "words": 10,
+      "classified": 0,
+      "counts": {
+        "positive": 0,
+        "negative": 0,
+        "anger": 0,
+        "certainty": 0,
+        "tentative": 0,
+        "social": 0,
+        "power": 0,
+        "achievement": 0,
+        "future": 0,
+        "threat": 0
+      }
+    },
+    {
+      "date": "2026-12-25",
+      "url": "https://x.com/elonmusk/status/2136487893002559619",
+      "text": "Robin and I, who were friends & physics classmates, road-tripped together from UPenn to Stanford, as we had both chosen the same grad school. He continued his studies and I dropped out to start an Internet company (like so many others have done).",
+      "words": 43,
+      "classified": 3,
+      "counts": {
+        "positive": 0,
+        "negative": 0,
+        "anger": 0,
+        "certainty": 0,
+        "tentative": 0,
+        "social": 2,
+        "power": 1,
+        "achievement": 0,
+        "future": 0,
+        "threat": 0
+      }
+    }
+  ]
+}
