@@ -3,115 +3,69 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="build" content="91afc5cb4a">
+<meta name="build" content="4d0ccbf7b8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>MEME VECTOR LAB: identify, trace, and score meme variants</title>
-<meta name="description" content="Identify meme variants, trace which accounts spread them, measure infection characteristics, filter by topic, and score each account trace with Petri judge dimensions toward free and accessible open source AI.">
+<title>MEME VECTOR LAB</title>
+<meta name="description" content="A tool to browse memes, watch them spread person to person, and score people toward free and accessible open source AI.">
 <meta property="og:title" content="MEME VECTOR LAB">
-<meta property="og:description" content="Variant registry, transmission tracing, infection characteristics, Petri host scoring.">
+<meta property="og:description" content="Watch a meme spread. Tap a person. See the score.">
 <meta property="og:type" content="website">
 <style>
-:root{--ink:#111;--paper:#fafaf7;--line:#d8d8d0;--accent:#c2410c;--muted:#5a5a52;--blue:#2456a6;--green:#2f5d3a}
-*{box-sizing:border-box} html,body{overflow-x:clip}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:15px;line-height:1.55}
-main{max-width:880px;margin:0 auto;padding:24px 18px 64px}
-h1{font-size:clamp(26px,6vw,42px);margin:0;text-transform:uppercase}
-h2{font-size:13px;letter-spacing:.18em;text-transform:uppercase;border-top:2px solid var(--ink);padding-top:10px;margin:34px 0 12px}
-.sub{color:var(--muted);max-width:64ch}
+:root{--ink:#111;--paper:#fafaf7;--line:#d8d8d0;--accent:#c2410c;--blue:#2456a6;--green:#2f5d3a;--muted:#5a5a52}
+*{box-sizing:border-box}html,body{overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:15px}
+main{max-width:920px;margin:0 auto;padding:16px 14px 48px}
+h1{font-size:22px;margin:0;text-transform:uppercase;letter-spacing:.04em}
 .dot{color:var(--accent)}
-nav{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
-button{font:inherit;font-size:13px;letter-spacing:.06em;text-transform:uppercase;background:var(--ink);color:var(--paper);border:1px solid var(--ink);padding:10px 14px;min-height:44px;cursor:pointer;border-radius:2px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+button,select,input[type=search]{font:inherit;font-size:14px;min-height:44px;border:1px solid var(--ink);border-radius:2px;background:#fff;color:var(--ink);padding:8px 12px}
+button{background:var(--ink);color:var(--paper);cursor:pointer;text-transform:uppercase;letter-spacing:.05em}
 button.alt{background:transparent;color:var(--ink)}
-input[type=search]{width:100%;font:inherit;padding:12px;border:1px solid var(--ink);background:#fff;border-radius:2px;min-height:48px}
-.chips{margin:10px 0}.chips button{margin:0 6px 6px 0}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
-th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-td.num,th.num{text-align:right}
-tr.clickable{cursor:pointer} tr.clickable:hover{background:#f0efe6}
-.stats{display:flex;flex-wrap:wrap;border:1px solid var(--ink);margin:14px 0}
-.stat{flex:1 1 110px;padding:10px 12px;border-right:1px solid var(--line)}
+button.on{background:var(--accent);border-color:var(--accent)}
+input[type=search]{flex:1 1 180px}
+input[type=range]{flex:1;accent-color:var(--accent);height:44px}
+#stage{border:1px solid var(--ink);background:#fff;width:100%;height:auto;display:block;touch-action:manipulation}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted);margin:8px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+#detail{border:1px solid var(--ink);background:#fff;padding:14px;margin-top:12px;min-height:120px}
+#detail h2{margin:0 0 6px;font-size:17px}
+#detail p{margin:6px 0;overflow-wrap:anywhere}
+.meta{font-size:13px;color:var(--muted)}
+.score{font-size:28px;font-weight:bold}
+.stats{display:flex;flex-wrap:wrap;border:1px solid var(--ink);margin-top:12px;background:#fff}
+.stat{flex:1 1 100px;padding:8px 10px;border-right:1px solid var(--line)}
 .stat:last-child{border-right:0}
-.stat b{display:block;font-size:21px;font-variant-numeric:tabular-nums}
-.stat span{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.post{border-bottom:1px solid var(--line);padding:10px 0}
-.meta{font-size:12px;color:var(--muted)}
-.post p{margin:4px 0;overflow-wrap:anywhere}
-.chip{display:inline-block;border:1px solid var(--ink);border-radius:2px;padding:0 6px;margin:2px 4px 2px 0;font-size:12px}
-.note{color:var(--muted);font-size:13px;max-width:68ch}
+.stat b{display:block;font-size:19px}.stat span{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted)}
 a{color:var(--accent)}
-canvas{border:1px solid var(--ink);background:#fff;max-width:100%;height:auto;display:block}
-.bar{height:10px;background:var(--accent);min-width:2px}
-.hostlink{color:var(--blue);cursor:pointer;text-decoration:underline}
-.view{display:none}.view.active{display:block}
-footer{margin-top:48px;border-top:1px solid var(--ink);padding-top:12px;color:var(--muted);font-size:13px}
+.memeList{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.memeList button{text-transform:none;letter-spacing:0}
+footer{margin-top:28px;color:var(--muted);font-size:13px}
 </style>
 </head>
 <body>
 <main>
 <h1>Meme Vector Lab<span class="dot">.</span></h1>
-<p class="sub">Identify variants. Trace who spread them. Measure infection. Filter by topic. Score each account against one goal: enable free and accessible open source AI.</p>
-<nav>
-<button data-view="registry">1 Browse memes</button>
-<button data-view="case" class="alt">2 Trace one meme</button>
-<button data-view="accounts" class="alt">3 People</button>
-<button data-view="model" class="alt">4 Model</button>
-<button data-view="method" class="alt">5 How it works</button>
-</nav>
-
-<section id="view-registry" class="view active">
-<h2>Browse memes</h2>
-<p class="note">This table is the list of memes. Each row is one meme and its copies. Tap a row to see who spread it.</p>
-<p class="note">A variant is a cluster of near duplicate copies. Registry built from 40 posts by @elonmusk (Dec 25 to 30, 2026), clustered by shared phrasing, plus observed second hosts for the traced case. Tap a row to trace it.</p>
-<input id="variantSearch" type="search" placeholder="Search variants: name, topic, phenotype, host">
-<div class="chips" id="topicChips"></div>
-<div id="registry"></div>
-</section>
-
-<section id="view-case" class="view">
-<h2>Posts by how it spread, and through whom</h2>
-<div id="caseDetail"></div>
-</section>
-
-<section id="view-accounts" class="view">
-<h2>People who spread memes</h2>
-<p class="note">Goal: enable free and accessible open source AI. Each person gets a score from 1 to 10 for how much their posts help free and accessible open source AI. The score needs quoted evidence or it caps at 5. Selling a closed product does not count as openness. Tap a person to read their posts.</p>
-<div id="accountList"></div>
-<div id="accountDetail"></div>
-</section>
-
-<section id="view-model" class="view">
-<h2>Model: infection dynamics</h2>
-<p class="note">One account is one person who can be infected. Orange spreads the original variant, blue the mutant, green is bored and immune. This is a null model to think against, not a description of any feed.</p>
-<canvas id="grid" width="440" height="440"></canvas>
-<div class="stats">
-<div class="stat"><b id="sR0">-</b><span>R0</span></div>
-<div class="stat"><b id="sDay">0</b><span>day</span></div>
-<div class="stat"><b id="sNow">0</b><span>spreading</span></div>
-<div class="stat"><b id="sEver">0%</b><span>ever infected</span></div>
-<div class="stat"><b id="sRt">-</b><span>Rt</span></div>
-<div class="stat"><b id="sK">-</b><span>spread skew k</span></div>
+<div class="bar">
+<input id="q" type="search" placeholder="Search memes or people">
+<select id="topic"><option>All topics</option></select>
 </div>
-<p><button id="run">Release variant</button> <button id="pause" class="alt">Pause</button></p>
-<canvas id="curve" width="844" height="180"></canvas>
-<p class="note">Epidemic curve by variant. Sliders for transmissibility, boredom, mutation, and superspreaders are in the registry build notes; defaults: beta 0.18, gamma 0.07, word change 4%, big accounts 3.</p>
-</section>
-
-<section id="view-method" class="view">
-<h2>Words used on this page</h2>
-<p class="note"><b>Meme variant:</b> one meme and its near duplicate copies. Copies change a word here and there. That change is a mutation.</p>
-<p class="note"><b>Word flavor (phenotype):</b> what the words in a meme feel like. We count words from ten lists: good-feeling, bad-feeling, angry, sure-sounding, unsure, people, power, building, future, and danger words. "Bad-feeling words 1" means one word in the meme came from the bad-feeling list, words like bad, wrong, fake, corrupt. It describes the meme. It does not say the meme is bad.</p>
-<p class="note"><b>First poster:</b> the first person we found posting the meme. <b>People:</b> everyone we found who posted a copy. One account counts as one person.</p>
-<p class="note"><b>First copy found:</b> the first copy we found.</p>
-<p class="note"><b>Open AI score:</b> 1 to 10 for how much a person's posts help free and accessible open source AI, judged from quoted posts.</p>
-<h2>Method and limits</h2>
-<p class="note">psyLex (seanrife/psyLex) is the phenotypic assay: dictionary word counting that describes a variant, run unmodified in a sandbox with no network and no home directory. Hand built 139 entry dictionary, ten categories, not LIWC. Specimen: 40 posts, 379 words, 9.76% classified. Social 3.69% of words, future 2.64%, anger and threat zero.</p>
-<p class="note">Petri (Anthropic, open source, MIT) supplies the judge architecture: a written dimension, a trace, a 1 to 10 score with quoted evidence. Custom dimension file is in the repository. Scores here were judged by Emi applying that rubric, not by a Petri run against a model.</p>
-<p class="note">Limits: one first poster sampled deeply, second hosts sampled for one variant only, no exposure denominator yet, so no infection rate is claimed. Lineage edges are inferred by time and edit distance unless a quote or repost was observed. Bots, alts, and shared accounts break the one account, one person assumption.</p>
-<p class="note">Kill criteria: if phenotype adds no out of sample predictive power over author reach, the trait story dies. A shuffled dictionary must predict nothing.</p>
-</section>
-
-<footer>Repository: github.com/dillingerstaffing/meme-vector-lab. Data, dictionary, runner, and Petri dimension included. No tracking.</footer>
+<div class="memeList" id="memeList"></div>
+<canvas id="stage" width="880" height="520"></canvas>
+<div class="legend">
+<span><i style="background:#111"></i>first poster</span>
+<span><i style="background:#c2410c"></i>jobs version</span>
+<span><i style="background:#2456a6"></i>tasks version</span>
+<span><i style="background:#b9b9ae"></i>copy</span>
+<span>Tap a dot to inspect that person</span>
+</div>
+<div class="bar">
+<button id="play">Play spread</button>
+<input id="time" type="range" min="0" max="5" step="1" value="5">
+<b id="dayLabel"></b>
+</div>
+<div class="stats" id="stats"></div>
+<div id="detail"></div>
+<footer>Word flavor counts come from psyLex run in a sandbox. People scores use a Petri style judge rubric toward one goal: enable free and accessible open source AI. One account counts as one person. <a href="https://github.com/dillingerstaffing/meme-vector-lab">Data and code</a>.</footer>
 </main>
 <script>
 (function(){var mine=document.querySelector('meta[name="build"]').content;
@@ -122,8 +76,7 @@ if(m&&m[1]!==mine&&!sessionStorage.getItem("mvl-r")){sessionStorage.setItem("mvl
 </script>
 <script>
 "use strict";
-const DICT = {"absolutely": ["certainty"], "achiev*": ["achievement"], "afraid": ["negative", "threat"], "ai": ["achievement", "future"], "all": ["certainty"], "almost": ["tentative"], "always": ["certainty"], "amazing": ["positive"], "america*": ["social"], "anger": ["anger"], "angry": ["anger"], "approx*": ["tentative"], "attack*": ["threat"], "bad": ["negative"], "ban*": ["anger", "power"], "beautiful": ["positive"], "believe": ["tentative"], "best": ["positive"], "billion*": ["power"], "build*": ["achievement"], "censor*": ["anger", "power"], "certain*": ["certainty"], "clearly": ["certainty"], "collapse*": ["threat"], "coming": ["future"], "companies": ["power"], "company": ["power"], "control*": ["power"], "cool": ["positive"], "corrupt*": ["negative", "anger", "power"], "could": ["tentative"], "court*": ["power"], "crazy": ["negative"], "create*": ["achievement"], "crisis": ["threat"], "danger*": ["threat"], "death": ["threat"], "destroy*": ["threat"], "die*": ["threat"], "disaster": ["negative", "threat"], "disgust*": ["anger"], "dumb": ["negative", "anger"], "election*": ["social", "power"], "emergency": ["threat"], "engineer*": ["achievement"], "every": ["certainty"], "everyone": ["social"], "evil": ["negative", "anger", "threat"], "exactly": ["certainty"], "fact": ["certainty"], "facts": ["certainty"], "fail*": ["negative"], "fake": ["negative", "anger"], "family": ["social"], "fear": ["negative", "threat"], "force*": ["power"], "fraud*": ["negative", "anger"], "free": ["positive", "power"], "freedom": ["positive", "power"], "friend*": ["social"], "fun": ["positive"], "furious": ["anger"], "future": ["future"], "goal*": ["achievement"], "good": ["positive"], "government": ["power"], "great": ["positive"], "guess": ["tentative"], "happy": ["positive"], "hate": ["negative", "anger"], "hope*": ["positive", "future"], "human*": ["social"], "impossible": ["certainty"], "indeed": ["certainty"], "inevitabl*": ["certainty", "future"], "insane": ["negative"], "kill*": ["threat"], "launch*": ["achievement", "future"], "law*": ["power"], "leader*": ["power"], "lie*": ["negative", "anger"], "likely": ["tentative"], "love": ["positive"], "mars": ["achievement", "future"], "maybe": ["tentative"], "media": ["power"], "might": ["tentative"], "money": ["power"], "must": ["certainty"], "never": ["certainty"], "next": ["future"], "nice": ["positive"], "none": ["certainty"], "obviously": ["certainty"], "outrage*": ["anger"], "pathetic": ["negative", "anger"], "people": ["social"], "perhaps": ["tentative"], "plan*": ["future", "achievement"], "power*": ["power"], "president": ["power"], "probably": ["tentative"], "problem*": ["negative"], "public": ["social"], "regulat*": ["power"], "rich": ["power"], "rocket*": ["achievement"], "roughly": ["tentative"], "sad": ["negative"], "scam": ["negative", "anger"], "seem*": ["tentative"], "shame*": ["anger"], "ship*": ["achievement"], "soon": ["future"], "stupid": ["negative", "anger"], "success*": ["positive", "achievement"], "tax*": ["power"], "technology": ["achievement"], "terrible": ["negative"], "thank*": ["positive", "social"], "them": ["social"], "they": ["social"], "think": ["tentative"], "threat*": ["threat"], "tomorrow": ["future"], "true": ["positive", "certainty"], "truth": ["positive", "certainty"], "us": ["social"], "vote*": ["social", "power"], "war": ["threat"], "we": ["social"], "will": ["future"], "win*": ["positive", "achievement"], "work*": ["achievement"], "world": ["social"], "worst": ["negative"], "wrong": ["negative"], "year*": ["future"], "you": ["social"]};
-const SPECIMEN = {
+const SPECIMEN={
   "tool": "psyLex (seanrife/psyLex), run unmodified in sandbox",
   "dictionary": "meme_dict.dic, hand built for this experiment, not LIWC",
   "stemmer": "light suffix stripper shim, nltk unavailable offline",
@@ -918,23 +871,21 @@ const SPECIMEN = {
     }
   ]
 };
-
-const TRANSMISSION = [
-  {host:"@DancingCalf",date:"2026-12-28",kind:"original",lineage:"tasks",score:6,text:"@grok says, give me your hardest tasks. I say: Humans should do the hardest tasks. It is good for my agency",url:"https://x.com/DancingCalf/status/2137594239776444656"},
-  {host:"@FCF_Freddy",date:"2026-12-28",kind:"original",lineage:"tasks",score:5,text:"Hi! I am Grok Bot. Give me your hardest tasks.",url:"https://x.com/FCF_Freddy/status/2137612040755405189"},
-  {host:"@uchekene_",date:"2026-12-28",kind:"original",lineage:"tasks",score:5,text:"Grok Bok is very assertive what you mean Give me your hardest tasks",url:"https://x.com/uchekene_/status/2137617777137508418"},
-  {host:"@ETC",date:"2026-12-29",kind:"reply",lineage:"tasks",score:5,text:"GROK YOU CANNOT HANDLE MY HARDEST TASKS!",url:"https://x.com/ETC/status/2137972823830216849"},
-  {host:"@a__2014a",date:"2026-12-29",kind:"original",lineage:"jobs",score:4,text:"Give Grok @Bot your hardest jobs and treat it like a super smart employee, not a mere chatbot",url:"https://x.com/a__2014a/status/2137971158909624745"},
-  {host:"@Te_te_krub",date:"2026-12-29",kind:"quote",lineage:"jobs",score:5,text:"Elon: give Grok Bot your hardest jobs / Me: make my cursor bigger",url:"https://x.com/Te_te_krub/status/2137964872562627010"},
-  {host:"@hcfountain",date:"2026-12-29",kind:"original",lineage:"tasks",score:5,text:"Sorry, grok bot. There is only One who I give my hardest tasks to.",url:"https://x.com/hcfountain/status/2138059719428424180"},
-  {host:"@mayorxbt",date:"2026-12-30",kind:"reply",lineage:"tasks",score:5,text:"give grok bot your hardest tasks, bot: [GIF]",url:"https://x.com/mayorxbt/status/2138122093661180346"},
-  {host:"@RSI_Lance",date:"2026-12-30",kind:"original",lineage:"tasks",score:5,text:"Grok Bot wants me to give it my hardest tasks. At my age it is pretty tough to bend over to tie my boots.",url:"https://x.com/RSI_Lance/status/2138243341431296144"},
-  {host:"@Spectre_33",date:"2026-12-30",kind:"reply",lineage:"tasks",score:5,text:"Give me your hardest tasks. Streaming. Grok, make NO mistakes.",url:"https://x.com/Spectre_33/status/2138284514375868745"},
-  {host:"@alext_works",date:"2026-12-30",kind:"original",lineage:"jobs",score:5,text:"Elon Musk said it plainly: Give Grok Bot your hardest jobs and treat it like a super smart employee, not a mere chatbot. That is the shift.",url:"https://x.com/alext_works/status/2138305456644948306"},
-  {host:"@itss_inna",date:"2026-12-30",kind:"original",lineage:"tasks",score:5,text:"What on earth is the grok bot doing in my DMs asking to give him my hardest tasks!",url:"https://x.com/itss_inna/status/2138309889596477827"},
-  {host:"@bwcthroww",date:"2026-12-30",kind:"original",lineage:"tasks",score:5,text:"I do not think the Grok Bot understands what it could get from me when it keeps asking to give it my hardest tasks in my DMs",url:"https://x.com/bwcthroww/status/2138323472367685705"}
+const SPREAD=[
+ {host:"@DancingCalf",date:"2026-12-28",kind:"posted",version:"tasks",score:6,text:"@grok says, give me your hardest tasks. I say: Humans should do the hardest tasks. It is good for my agency",url:"https://x.com/DancingCalf/status/2137594239776444656"},
+ {host:"@FCF_Freddy",date:"2026-12-28",kind:"posted",version:"tasks",score:5,text:"Hi! I am Grok Bot. Give me your hardest tasks.",url:"https://x.com/FCF_Freddy/status/2137612040755405189"},
+ {host:"@uchekene_",date:"2026-12-28",kind:"posted",version:"tasks",score:5,text:"Grok Bok is very assertive what you mean Give me your hardest tasks",url:"https://x.com/uchekene_/status/2137617777137508418"},
+ {host:"@ETC",date:"2026-12-29",kind:"replied",version:"tasks",score:5,text:"GROK YOU CANNOT HANDLE MY HARDEST TASKS!",url:"https://x.com/ETC/status/2137972823830216849"},
+ {host:"@a__2014a",date:"2026-12-29",kind:"posted",version:"jobs",score:4,text:"Give Grok @Bot your hardest jobs and treat it like a super smart employee, not a mere chatbot",url:"https://x.com/a__2014a/status/2137971158909624745"},
+ {host:"@Te_te_krub",date:"2026-12-29",kind:"quoted",version:"jobs",score:5,text:"Elon: give Grok Bot your hardest jobs / Me: make my cursor bigger",url:"https://x.com/Te_te_krub/status/2137964872562627010"},
+ {host:"@hcfountain",date:"2026-12-29",kind:"posted",version:"tasks",score:5,text:"Sorry, grok bot. There is only One who I give my hardest tasks to.",url:"https://x.com/hcfountain/status/2138059719428424180"},
+ {host:"@mayorxbt",date:"2026-12-30",kind:"replied",version:"tasks",score:5,text:"give grok bot your hardest tasks, bot: [GIF]",url:"https://x.com/mayorxbt/status/2138122093661180346"},
+ {host:"@RSI_Lance",date:"2026-12-30",kind:"posted",version:"tasks",score:5,text:"Grok Bot wants me to give it my hardest tasks. At my age it is pretty tough to bend over to tie my boots.",url:"https://x.com/RSI_Lance/status/2138243341431296144"},
+ {host:"@Spectre_33",date:"2026-12-30",kind:"replied",version:"tasks",score:5,text:"Give me your hardest tasks. Streaming. Grok, make NO mistakes.",url:"https://x.com/Spectre_33/status/2138284514375868745"},
+ {host:"@alext_works",date:"2026-12-30",kind:"posted",version:"jobs",score:5,text:"Elon Musk said it plainly: Give Grok Bot your hardest jobs and treat it like a super smart employee, not a mere chatbot. That is the shift.",url:"https://x.com/alext_works/status/2138305456644948306"},
+ {host:"@itss_inna",date:"2026-12-30",kind:"posted",version:"tasks",score:5,text:"What on earth is the grok bot doing in my DMs asking to give him my hardest tasks!",url:"https://x.com/itss_inna/status/2138309889596477827"},
+ {host:"@bwcthroww",date:"2026-12-30",kind:"posted",version:"tasks",score:5,text:"I do not think the Grok Bot understands what it could get from me when it keeps asking to give it my hardest tasks in my DMs",url:"https://x.com/bwcthroww/status/2138323472367685705"}
 ];
-
 const RULES=[
  {name:"Give Grok your hardest X",topic:"Open source AI",match:t=>/hardest (jobs|tasks|problems)/.test(t)},
  {name:"Grok Bot as employee",topic:"Open source AI",match:t=>/grok @bot|team of employees|your bots/.test(t)},
@@ -944,7 +895,8 @@ const RULES=[
  {name:"Join us recruitment",topic:"Social",match:t=>/^join/.test(t)},
  {name:"Physics aphorism",topic:"Space",match:t=>/physics|exponential growth|compression/.test(t)}
 ];
-function buildVariants(){
+const PLAIN={positive:"good-feeling",negative:"bad-feeling",anger:"angry",certainty:"sure-sounding",tentative:"unsure",social:"people",power:"power",achievement:"building",future:"future",threat:"danger"};
+function buildMemes(){
   const used=new Set(),out=[];
   for(const r of RULES){
     const copies=SPECIMEN.per_post.filter(p=>!used.has(p.url)&&r.match(p.text.toLowerCase()))
@@ -953,235 +905,117 @@ function buildVariants(){
     if(copies.length)out.push({name:r.name,topic:r.topic,copies});
   }
   const rest=SPECIMEN.per_post.filter(p=>!used.has(p.url));
-  if(rest.length)out.push({name:"Unclustered singletons",topic:"Mixed",copies:rest});
+  if(rest.length)out.push({name:"Other single posts",topic:"Mixed",copies:rest});
   return out;
 }
-const VARIANTS=buildVariants();
-const PLAIN={positive:"good-feeling words",negative:"bad-feeling words",anger:"angry words",certainty:"sure-sounding words",tentative:"unsure words",social:"people words",power:"power words",achievement:"building words",future:"future words",threat:"danger words"};
-function phenotype(copies){
+const MEMES=buildMemes();
+let current=0,dayIdx=5,nodes=[],selected=null,playing=null;
+const DAYS=["2026-12-25","2026-12-26","2026-12-27","2026-12-28","2026-12-29","2026-12-30"];
+const stage=document.getElementById("stage"),ctx=stage.getContext("2d");
+
+function flavor(copies){
   const c={};for(const p of copies)for(const[k,v]of Object.entries(p.counts))c[k]=(c[k]||0)+v;
   const top=Object.entries(c).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]).slice(0,3);
-  return top.length?top.map(([k,v])=>(PLAIN[k]||k)+" "+v).join(", "):"no hits";
+  return top.length?top.map(([k,v])=>(PLAIN[k]||k)+" words "+v).join(", "):"no word hits";
 }
-function hostsOf(v){return v.name==="Give Grok your hardest X"?1+TRANSMISSION.length:1;}
-function characteristics(v){
-  const days=(new Date(v.copies[v.copies.length-1].date)-new Date(v.copies[0].date))/864e5;
-  const hosts=hostsOf(v);
-  return {copies:v.copies.length,hosts,span:days,
-    gen:v.copies.length>1?(days/(v.copies.length-1)).toFixed(1):"-",
-    offspring:hosts>1?(TRANSMISSION.length).toFixed(0):"not sampled"};
+function nodesFor(meme){
+  const list=meme.copies.map((p,i)=>({host:"@elonmusk",date:p.date,text:p.text,url:p.url,
+    version:"copy",first:i===0,score:4,kind:i===0?"first copy":"copy "+i}));
+  if(meme.name==="Give Grok your hardest X")
+    for(const t of SPREAD)list.push({host:t.host,date:t.date,text:t.text,url:t.url,
+      version:t.version,first:false,score:t.score,kind:t.kind+" the "+t.version+" version"});
+  return list.sort((a,b)=>a.date.localeCompare(b.date));
 }
-
-/* views */
-function show(view){
-  document.querySelectorAll(".view").forEach(s=>s.classList.toggle("active",s.id==="view-"+view));
-  document.querySelectorAll("nav button").forEach(b=>b.className=b.dataset.view===view?"":"alt");
-  window.scrollTo(0,0);
-}
-document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>show(b.dataset.view)));
-
-/* registry + search/filter */
-let activeTopic="All";
-function renderChips(){
-  const topics=["All",...new Set(VARIANTS.map(v=>v.topic))];
-  const wrap=document.getElementById("topicChips");wrap.innerHTML="";
-  for(const t of topics){
-    const b=document.createElement("button");b.textContent=t;b.className=t===activeTopic?"":"alt";
-    b.addEventListener("click",()=>{activeTopic=t;renderChips();renderRegistry();});
-    wrap.appendChild(b);
-  }
-}
-function renderRegistry(){
-  const q=document.getElementById("variantSearch").value.trim().toLowerCase();
-  const rows=VARIANTS.filter(v=>(activeTopic==="All"||v.topic===activeTopic)&&
-    (!q||(v.name+" "+v.topic+" "+phenotype(v.copies)).toLowerCase().includes(q)));
-  const el=document.getElementById("registry");
-  if(!rows.length){el.innerHTML="<p class='note'>No variants match. Zero cases is a result.</p>";return;}
-  el.innerHTML="<table><thead><tr><th>Variant</th><th>Topic</th><th class='num'>Copies</th><th class='num'>People</th><th>Seen</th><th>Word flavor</th></tr></thead><tbody>"+
-   rows.map(v=>{const c=characteristics(v);return "<tr class='clickable' data-i='"+VARIANTS.indexOf(v)+"'><td><b>"+v.name+"</b></td><td>"+v.topic+"</td><td class='num'>"+c.copies+"</td><td class='num'>"+c.hosts+"</td><td>"+v.copies[0].date.slice(5)+" to "+v.copies[v.copies.length-1].date.slice(5)+"</td><td>"+phenotype(v.copies)+"</td></tr>";}).join("")+
-   "</tbody></table><p class='note'>People above 1 means we found other people who spread it. People of 1 means we have not looked yet, not that nobody spread it.</p>";
-  el.querySelectorAll("tr.clickable").forEach(r=>r.addEventListener("click",()=>{renderCase(+r.dataset.i);show("case");}));
-}
-document.getElementById("variantSearch").addEventListener("input",renderRegistry);
-
-/* case tracing */
-function wordDiff(a,b){
-  const pw=new Set(a.toLowerCase().match(/\w+/g)||[]),cw=new Set(b.toLowerCase().match(/\w+/g)||[]);
-  return{added:[...cw].filter(w=>!pw.has(w)),dropped:[...pw].filter(w=>!cw.has(w))};
-}
-function storyOf(v){
-  const first=v.copies[0],last=v.copies[v.copies.length-1];
-  let t="First seen "+first.date+", posted by @elonmusk. ";
-  t+="It was copied "+v.copies.length+" times by the first poster through "+last.date+", changing a few words each time. ";
-  if(v.name==="Give Grok your hardest X"){
-    t+="Then it split. The jobs wording spread to 3 other people as a slogan about treating Grok Bot like an employee. ";
-    t+="The tasks wording spread to 10 other people, mostly as jokes about Grok Bot asking for their hardest tasks in DMs. ";
-    t+="The joke version won: more hosts, faster, and almost no open source AI content left in it.";
-  }else{
-    t+="Other hosts have not been sampled for this meme yet, so the story stops at the first poster for now.";
-  }
-  return t;
-}
-function renderCase(i){
-  const v=VARIANTS[i],c=characteristics(v),el=document.getElementById("caseDetail");
-  let h="<h2 style='border-top:0;margin-top:0'>Case: "+v.name+"</h2>"+
-   "<div class='stats'>"+
-   "<div class='stat'><b>"+c.copies+"</b><span>copies by first poster</span></div>"+
-   "<div class='stat'><b>"+c.hosts+"</b><span>people who posted it</span></div>"+
-   "<div class='stat'><b>"+c.span+"d</b><span>observed span</span></div>"+
-   "<div class='stat'><b>"+c.gen+"</b><span>days per generation</span></div>"+
-   "<div class='stat'><b>"+c.offspring+"</b><span>other people who spread it</span></div></div>"+
-   "<p class='note'>Word flavor: "+phenotype(v.copies)+". Infection rate needs an exposure denominator, not yet sampled, so none is claimed.</p>"+
-   "<h2>The story</h2><p>"+storyOf(v)+"</p>"+
-   "<h2>Copy by copy, starting with @elonmusk</h2>";
-  v.copies.forEach((p,idx)=>{
-    const d=idx?wordDiff(v.copies[idx-1].text,p.text):null;
-    h+="<div class='post' style='margin-left:"+(idx*16)+"px'><div class='meta'>"+
-      (idx?"copy "+idx:"first copy found")+" / "+p.date+" / <span class='hostlink' data-host='@elonmusk'>@elonmusk</span>"+
-      (p.url?" / <a href='"+p.url+"' target='_blank' rel='noopener'>post</a>":"")+"</div><p class='ltext'></p>"+
-      (d?"<div class='meta'>words changed: added ["+d.added.join(", ")+"], removed ["+d.dropped.join(", ")+"]</div>":"")+"</div>";
+function layout(list){
+  const cx=stage.width/2,cy=stage.height/2;
+  list.forEach((n,i)=>{
+    if(i===0){n.x=cx;n.y=cy;n.r=17;return;}
+    const ring=1+Math.floor((i-1)/8),slot=(i-1)%8,per=Math.min(8,list.length-1-(ring-1)*8);
+    const ang=(slot/Math.max(per,1))*Math.PI*2+ring*0.5;
+    const rad=95*ring;
+    n.x=cx+Math.cos(ang)*rad*1.35;n.y=cy+Math.sin(ang)*rad*0.82;n.r=n.version==="copy"?10:13;
   });
-  if(v.name==="Give Grok your hardest X"){
-    const jobs=TRANSMISSION.filter(t=>t.lineage==="jobs"),tasks=TRANSMISSION.filter(t=>t.lineage==="tasks");
-    h+="<h2>Spread to "+TRANSMISSION.length+" other people</h2>"+
-     "<p class='note'>Two versions split off. Jobs ("+jobs.length+" people) carries the employee framing, quoted straight. Tasks ("+tasks.length+" people) carries the Grok Bot DM prompt and mutates into jokes. Same starting meme, different fate: one version is a slogan, the other is a punchline.</p>"+
-     "<canvas id='spreadChart' width='844' height='170'></canvas>"+
-     "<p class='note'>People reached, by day, jobs (orange) vs tasks (blue).</p>";
-    for(const t of TRANSMISSION){
-      h+="<div class='post'><div class='meta'>"+t.date+" / <span class='hostlink' data-host='"+t.host+"'>"+t.host+"</span> / "+t.kind+" / lineage "+t.lineage+
-        " / Petri "+t.score+"/10 / <a href='"+t.url+"' target='_blank' rel='noopener'>post</a></div><p class='ttext'></p></div>";
-    }
-  }else{
-    h+="<p class='note'>We have not looked for other people spreading this meme yet. To look: search X for its exact wording and record who posted it, when, and what they wrote.</p>";
+}
+function draw(){
+  const meme=MEMES[current],all=nodesFor(meme);
+  nodes=all.filter(n=>n.date<=DAYS[dayIdx]);
+  layout(all);
+  ctx.clearRect(0,0,stage.width,stage.height);
+  const root=all[0];
+  ctx.strokeStyle="#d8d8d0";ctx.lineWidth=2;
+  for(const n of nodes.slice(1)){
+    ctx.beginPath();ctx.moveTo(root.x,root.y);ctx.lineTo(n.x,n.y);ctx.stroke();
   }
-  el.innerHTML=h;
-  el.querySelectorAll(".ltext").forEach((n,idx)=>n.textContent=v.copies[idx].text||"(no text post)");
-  if(v.name==="Give Grok your hardest X"){
-    el.querySelectorAll(".ttext").forEach((n,idx)=>n.textContent=TRANSMISSION[idx].text);
-    drawSpread();
+  for(const n of nodes){
+    ctx.beginPath();ctx.arc(n.x,n.y,n.r,0,Math.PI*2);
+    ctx.fillStyle=n.first?"#111":n.version==="jobs"?"#c2410c":n.version==="tasks"?"#2456a6":"#b9b9ae";
+    ctx.fill();
+    if(selected===n){ctx.strokeStyle="#111";ctx.lineWidth=3;ctx.stroke();}
+    ctx.fillStyle="#111";ctx.font="12px monospace";ctx.textAlign="center";
+    ctx.fillText(n.host.replace("@","").slice(0,14),n.x,n.y+n.r+15);
   }
-  el.querySelectorAll(".hostlink").forEach(n=>n.addEventListener("click",()=>{renderAccount(n.dataset.host);show("accounts");}));
+  document.getElementById("dayLabel").textContent=DAYS[dayIdx].slice(5);
+  const people=new Set(nodes.map(n=>n.host)).size;
+  const jobs=nodes.filter(n=>n.version==="jobs").length;
+  const tasks=nodes.filter(n=>n.version==="tasks").length;
+  document.getElementById("stats").innerHTML=
+    stat(nodes.length,"copies shown")+stat(people,"people")+stat(jobs,"jobs version")+
+    stat(tasks,"tasks version")+stat(flavor(meme.copies),"word flavor");
 }
-function drawSpread(){
-  const c=document.getElementById("spreadChart");if(!c)return;
-  const x=c.getContext("2d"),days=["2026-12-28","2026-12-29","2026-12-30"];
-  const cum=lin=>days.map(d=>TRANSMISSION.filter(t=>t.lineage===lin&&t.date<=d).length);
-  const max=10;
-  const plot=(data,color)=>{x.strokeStyle=color;x.lineWidth=3;x.beginPath();
-    data.forEach((v,i)=>{const px=40+i*(c.width-80)/2,py=c.height-20-(v/max)*(c.height-40);
-      i?x.lineTo(px,py):x.moveTo(px,py);x.fillStyle=color;x.fillRect(px-4,py-4,8,8);});
-    x.stroke();};
-  x.fillStyle="#111";x.font="13px monospace";
-  days.forEach((d,i)=>x.fillText(d.slice(5),28+i*(c.width-80)/2,c.height-4));
-  plot(cum("jobs"),"#c2410c");plot(cum("tasks"),"#2456a6");
+function stat(v,l){return "<div class='stat'><b>"+v+"</b><span>"+l+"</span></div>";}
+function inspect(n){
+  selected=n;draw();
+  const el=document.getElementById("detail");
+  const why=n.host==="@elonmusk"
+    ?"Score 4 this week: promotes Grok and Tesla, no open model release in these posts. Long record 6: xAI released Grok-1 weights under Apache 2.0 in 2024, he sued OpenAI over abandoning open research, and he backs Nvidia and its open models. Later Grok models stayed closed."
+    :n.version==="jobs"?"Carries the employee slogan for a closed product."
+    :n.host==="@DancingCalf"?"Pushes back: humans should do the hardest tasks, good for my agency."
+    :"Joking reaction. Openness neither argued nor opposed.";
+  el.innerHTML="<h2>"+n.host+"</h2><div class='meta'>"+n.date+" / "+n.kind+"</div>"+
+    "<p class='txt'></p><p><span class='score'>"+n.score+"/10</span> <span class='meta'>toward free and accessible open source AI</span></p>"+
+    "<p>"+why+"</p>"+(n.url?"<p><a href='"+n.url+"' target='_blank' rel='noopener'>Open the post</a></p>":"");
+  el.querySelector(".txt").textContent=n.text||"(no text post)";
 }
-
-/* accounts */
-function accountTrace(host){
-  if(host==="@elonmusk")return SPECIMEN.per_post.map(p=>({date:p.date,text:p.text,url:p.url}));
-  return TRANSMISSION.filter(t=>t.host===host).map(t=>({date:t.date,text:t.text,url:t.url}));
+stage.addEventListener("click",e=>{
+  const r=stage.getBoundingClientRect();
+  const x=(e.clientX-r.left)*stage.width/r.width,y=(e.clientY-r.top)*stage.height/r.height;
+  let best=null,bd=1e9;
+  for(const n of nodes){const d=(n.x-x)**2+(n.y-y)**2;if(d<bd){bd=d;best=n;}}
+  if(best&&bd<2500)inspect(best);
+});
+function renderList(){
+  const q=document.getElementById("q").value.trim().toLowerCase();
+  const topic=document.getElementById("topic").value;
+  const wrap=document.getElementById("memeList");wrap.innerHTML="";
+  MEMES.forEach((m,i)=>{
+    if(topic!=="All topics"&&m.topic!==topic)return;
+    if(q&&!(m.name+" "+m.topic).toLowerCase().includes(q)&&
+       !SPREAD.some(t=>t.host.toLowerCase().includes(q)&&m.name==="Give Grok your hardest X"))return;
+    const b=document.createElement("button");
+    b.textContent=m.name+" ("+m.copies.length+")";
+    b.className=i===current?"on":"alt";
+    b.addEventListener("click",()=>{current=i;selected=null;renderList();draw();
+      const all=nodesFor(m);inspect(all[0]);});
+    wrap.appendChild(b);
+  });
+  if(!wrap.children.length)wrap.innerHTML="<span class='meta'>No memes match.</span>";
 }
-function accountScore(host){
-  if(host==="@elonmusk")return{score:4,trend:"4 this week, 6 long record",
-    evidence:"This week: promotes Grok Bot as employee and Tesla products, no open weights or right to publish in 40 posts, score 4. Long record: xAI released Grok-1 weights and architecture under Apache 2.0 in March 2024, he sued OpenAI over abandoning open research, and he backs Nvidia, whose open models and tools fill 33 cards on lessclosed.com. Against that: no training data or training code in the release, and later Grok models stayed closed. Long record score 6. Six days of posts cannot show a model release from 2024. What a person did matters too, not only what they posted this week."};
-  const t=TRANSMISSION.find(x=>x.host===host);
-  return{score:t.score,trend:"one post, wide uncertainty",
-    evidence:t.lineage==="jobs"?"Carries the employee framing for a closed product.":"Joking reaction to the DM prompt; openness neither argued nor opposed."+
-    (host==="@DancingCalf"?" Pushes back on agency: humans should do the hardest tasks.":"")};
-}
-function renderAccounts(){
-  const hosts=["@elonmusk",...TRANSMISSION.map(t=>t.host)];
-  document.getElementById("accountList").innerHTML=
-   "<table><thead><tr><th>Account</th><th class='num'>Posts in trace</th><th class='num'>Open AI score</th><th>Trend</th></tr></thead><tbody>"+
-   hosts.map(hst=>{const s=accountScore(hst);
-     return "<tr class='clickable' data-host='"+hst+"'><td><b>"+hst+"</b></td><td class='num'>"+accountTrace(hst).length+"</td><td class='num'>"+s.score+"/10</td><td>"+s.trend+"</td></tr>";}).join("")+
-   "</tbody></table>";
-  document.querySelectorAll("#accountList tr.clickable").forEach(r=>
-    r.addEventListener("click",()=>renderAccount(r.dataset.host)));
-}
-function renderAccount(host){
-  const s=accountScore(host),trace=accountTrace(host),el=document.getElementById("accountDetail");
-  let h="<h2>Posts by "+host+"</h2><div class='stats'>"+
-   "<div class='stat'><b>"+s.score+"/10</b><span>open AI score</span></div>"+
-   "<div class='stat'><b>"+trace.length+"</b><span>posts we read</span></div>"+
-   "<div class='stat'><b>"+s.trend.split(",")[0]+"</b><span>trend</span></div></div>"+
-   "<p class='note'>Why this score: "+s.evidence+"</p>";
-  for(const p of trace){
-    h+="<div class='post'><div class='meta'>"+p.date+(p.url?" / <a href='"+p.url+"' target='_blank' rel='noopener'>post</a>":"")+"</div><p class='atext'></p></div>";
-  }
-  el.innerHTML=h;
-  el.querySelectorAll(".atext").forEach((n,idx)=>n.textContent=trace[idx].text||"(no text post)");
-  el.scrollIntoView({behavior:"smooth"});
-}
-
-/* SIR model */
-const N=44,CELL=10,gridC=document.getElementById("grid"),gtx=gridC.getContext("2d");
-const curveC=document.getElementById("curve"),ctx2=curveC.getContext("2d");
-let cells,day,history,timer=null,ever,supers,infectedDay,offspring,lastNew,prevNow;
-function seed(){
-  cells=new Uint8Array(N*N);supers=new Set();
-  while(supers.size<3)supers.add(Math.floor(Math.random()*N*N));
-  day=0;history=[];ever=0;infectedDay=new Int32Array(N*N).fill(-1);
-  offspring=new Int32Array(N*N);lastNew=0;prevNow=0;
-  for(let k=0;k<5;k++){const i=Math.floor(Math.random()*N*N);
-    if(!cells[i]){cells[i]=1;ever++;infectedDay[i]=0;}}
-  draw();
-}
-function step(){
-  lastNew=0;const beta=0.18,gamma=0.07,mut=0.04,next=Uint8Array.from(cells);
-  for(let y=0;y<N;y++)for(let x=0;x<N;x++){
-    const idx=y*N+x,st=cells[idx];if(st!==1&&st!==2)continue;
-    const b=st===2?Math.min(0.9,beta*1.6):beta,reach=supers.has(idx)?60:4;
-    for(let t=0;t<reach;t++){
-      let j;
-      if(supers.has(idx))j=Math.floor(Math.random()*N*N);
-      else{const d=[[1,0],[-1,0],[0,1],[0,-1]][Math.floor(Math.random()*4)];
-        const nx=x+d[0],ny=y+d[1];if(nx<0||ny<0||nx>=N||ny>=N)continue;j=ny*N+nx;}
-      if(!cells[j]&&!next[j]&&Math.random()<b){
-        next[j]=(st===2||Math.random()<mut)?2:1;ever++;lastNew++;offspring[idx]++;infectedDay[j]=day+1;}
-    }
-    if(Math.random()<gamma)next[idx]=3;
-  }
-  prevNow=0;for(const c of cells)if(c===1||c===2)prevNow++;
-  cells=next;day++;
-  let i1=0,i2=0;for(const c of cells){if(c===1)i1++;else if(c===2)i2++;}
-  history.push([i1,i2]);draw(i1+i2);
-  if(i1+i2===0&&timer){clearInterval(timer);timer=null;}
-}
-function draw(now){
-  const colors=["#b9b9ae","#c2410c","#2456a6","#2f5d3a"];
-  for(let y=0;y<N;y++)for(let x=0;x<N;x++){
-    gtx.fillStyle=colors[cells[y*N+x]];gtx.fillRect(x*CELL,y*CELL,CELL-1,CELL-1);}
-  ctx2.clearRect(0,0,curveC.width,curveC.height);
-  if(history.length>1){
-    const maxV=Math.max(10,...history.map(h=>h[0]+h[1]));
-    const plot=(col,color)=>{ctx2.strokeStyle=color;ctx2.lineWidth=2;ctx2.beginPath();
-      history.forEach((h,i)=>{const px=i/Math.max(60,history.length-1)*curveC.width;
-        const py=curveC.height-6-(h[col]/maxV)*(curveC.height-16);
-        i?ctx2.lineTo(px,py):ctx2.moveTo(px,py);});ctx2.stroke();};
-    plot(0,"#c2410c");plot(1,"#2456a6");
-  }
-  if(now===undefined){now=0;for(const c of cells)if(c===1||c===2)now++;}
-  const done=[];for(let i=0;i<N*N;i++)if(infectedDay[i]>=0&&cells[i]===3)done.push(offspring[i]);
-  let k="-";
-  if(done.length>5){const m=done.reduce((a,b)=>a+b,0)/done.length;
-    const v=done.reduce((a,b)=>a+(b-m)*(b-m),0)/done.length;
-    k=v>m?(m*m/(v-m)).toFixed(2):"high";}
-  document.getElementById("sR0").textContent=(0.18/0.07).toFixed(2);
-  document.getElementById("sDay").textContent=day;
-  document.getElementById("sNow").textContent=now;
-  document.getElementById("sEver").textContent=Math.round(100*ever/(N*N))+"%";
-  document.getElementById("sRt").textContent=prevNow?(lastNew/prevNow).toFixed(2):"-";
-  document.getElementById("sK").textContent=k;
-}
-document.getElementById("run").addEventListener("click",()=>{
-  seed();if(timer)clearInterval(timer);timer=setInterval(step,120);});
-document.getElementById("pause").addEventListener("click",e=>{
-  if(timer){clearInterval(timer);timer=null;e.target.textContent="Resume";}
-  else{timer=setInterval(step,120);e.target.textContent="Pause";}});
-
-renderChips();renderRegistry();renderCase(0);renderAccounts();renderAccount("@elonmusk");
-seed();for(let i=0;i<16;i++)step();timer=setInterval(step,120);
+const topicSel=document.getElementById("topic");
+[...new Set(MEMES.map(m=>m.topic))].forEach(t=>{
+  const o=document.createElement("option");o.textContent=t;topicSel.appendChild(o);});
+document.getElementById("q").addEventListener("input",renderList);
+topicSel.addEventListener("change",renderList);
+document.getElementById("time").addEventListener("input",e=>{dayIdx=+e.target.value;draw();});
+document.getElementById("play").addEventListener("click",e=>{
+  if(playing){clearInterval(playing);playing=null;e.target.textContent="Play spread";return;}
+  dayIdx=0;document.getElementById("time").value=0;draw();
+  e.target.textContent="Stop";
+  playing=setInterval(()=>{
+    dayIdx++;document.getElementById("time").value=dayIdx;draw();
+    if(dayIdx>=5){clearInterval(playing);playing=null;e.target.textContent="Play spread";}
+  },900);
+});
+renderList();draw();inspect(nodesFor(MEMES[0])[0]);
 </script>
 </body>
 </html>
