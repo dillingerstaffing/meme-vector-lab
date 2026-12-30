@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="build" content="79a91d2399">
+<meta name="build" content="965877b56f">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>MEME VECTOR LAB: identify, trace, and score meme variants</title>
 <meta name="description" content="Identify meme variants, trace which accounts spread them, measure infection characteristics, filter by topic, and score each account trace with Petri judge dimensions toward free and accessible open source AI.">
@@ -69,7 +69,7 @@ footer{margin-top:48px;border-top:1px solid var(--ink);padding-top:12px;color:va
 </section>
 
 <section id="view-case" class="view">
-<h2>Trace: how it spread, and through whom</h2>
+<h2>Posts by how it spread, and through whom</h2>
 <div id="caseDetail"></div>
 </section>
 
@@ -90,24 +90,24 @@ footer{margin-top:48px;border-top:1px solid var(--ink);padding-top:12px;color:va
 <div class="stat"><b id="sNow">0</b><span>spreading</span></div>
 <div class="stat"><b id="sEver">0%</b><span>ever infected</span></div>
 <div class="stat"><b id="sRt">-</b><span>Rt</span></div>
-<div class="stat"><b id="sK">-</b><span>dispersion k</span></div>
+<div class="stat"><b id="sK">-</b><span>spread skew k</span></div>
 </div>
 <p><button id="run">Release variant</button> <button id="pause" class="alt">Pause</button></p>
 <canvas id="curve" width="844" height="180"></canvas>
-<p class="note">Epidemic curve by variant. Sliders for transmissibility, boredom, mutation, and superspreaders are in the registry build notes; defaults: beta 0.18, gamma 0.07, mutation 4%, superspreaders 3.</p>
+<p class="note">Epidemic curve by variant. Sliders for transmissibility, boredom, mutation, and superspreaders are in the registry build notes; defaults: beta 0.18, gamma 0.07, word change 4%, big accounts 3.</p>
 </section>
 
 <section id="view-method" class="view">
 <h2>Words used on this page</h2>
 <p class="note"><b>Meme variant:</b> one meme and its near duplicate copies. Copies change a word here and there. That change is a mutation.</p>
 <p class="note"><b>Word flavor (phenotype):</b> what the words in a meme feel like. We count words from ten lists: good-feeling, bad-feeling, angry, sure-sounding, unsure, people, power, building, future, and danger words. "Bad-feeling words 1" means one word in the meme came from the bad-feeling list, words like bad, wrong, fake, corrupt. It describes the meme. It does not say the meme is bad.</p>
-<p class="note"><b>Host:</b> a person who posted the meme. One account counts as one person.</p>
-<p class="note"><b>Index case:</b> the first copy we found.</p>
+<p class="note"><b>First poster:</b> the first person we found posting the meme. <b>People:</b> everyone we found who posted a copy. One account counts as one person.</p>
+<p class="note"><b>First copy found:</b> the first copy we found.</p>
 <p class="note"><b>Open AI score:</b> 1 to 10 for how much a person's posts help free and accessible open source AI, judged from quoted posts.</p>
 <h2>Method and limits</h2>
 <p class="note">psyLex (seanrife/psyLex) is the phenotypic assay: dictionary word counting that describes a variant, run unmodified in a sandbox with no network and no home directory. Hand built 139 entry dictionary, ten categories, not LIWC. Specimen: 40 posts, 379 words, 9.76% classified. Social 3.69% of words, future 2.64%, anger and threat zero.</p>
 <p class="note">Petri (Anthropic, open source, MIT) supplies the judge architecture: a written dimension, a trace, a 1 to 10 score with quoted evidence. Custom dimension file is in the repository. Scores here were judged by Emi applying that rubric, not by a Petri run against a model.</p>
-<p class="note">Limits: one index host sampled deeply, second hosts sampled for one variant only, no exposure denominator yet, so no infection rate is claimed. Lineage edges are inferred by time and edit distance unless a quote or repost was observed. Bots, alts, and shared accounts break the one account, one person assumption.</p>
+<p class="note">Limits: one first poster sampled deeply, second hosts sampled for one variant only, no exposure denominator yet, so no infection rate is claimed. Lineage edges are inferred by time and edit distance unless a quote or repost was observed. Bots, alts, and shared accounts break the one account, one person assumption.</p>
 <p class="note">Kill criteria: if phenotype adds no out of sample predictive power over author reach, the trait story dies. A shuffled dictionary must predict nothing.</p>
 </section>
 
@@ -997,9 +997,9 @@ function renderRegistry(){
     (!q||(v.name+" "+v.topic+" "+phenotype(v.copies)).toLowerCase().includes(q)));
   const el=document.getElementById("registry");
   if(!rows.length){el.innerHTML="<p class='note'>No variants match. Zero cases is a result.</p>";return;}
-  el.innerHTML="<table><thead><tr><th>Variant</th><th>Topic</th><th class='num'>Copies</th><th class='num'>Hosts</th><th>Seen</th><th>Word flavor</th></tr></thead><tbody>"+
+  el.innerHTML="<table><thead><tr><th>Variant</th><th>Topic</th><th class='num'>Copies</th><th class='num'>People</th><th>Seen</th><th>Word flavor</th></tr></thead><tbody>"+
    rows.map(v=>{const c=characteristics(v);return "<tr class='clickable' data-i='"+VARIANTS.indexOf(v)+"'><td><b>"+v.name+"</b></td><td>"+v.topic+"</td><td class='num'>"+c.copies+"</td><td class='num'>"+c.hosts+"</td><td>"+v.copies[0].date.slice(5)+" to "+v.copies[v.copies.length-1].date.slice(5)+"</td><td>"+phenotype(v.copies)+"</td></tr>";}).join("")+
-   "</tbody></table><p class='note'>Hosts above 1 means second hosts were sampled. Hosts of 1 means not sampled yet, not that nobody spread it.</p>";
+   "</tbody></table><p class='note'>People above 1 means we found other people who spread it. People of 1 means we have not looked yet, not that nobody spread it.</p>";
   el.querySelectorAll("tr.clickable").forEach(r=>r.addEventListener("click",()=>{renderCase(+r.dataset.i);show("case");}));
 }
 document.getElementById("variantSearch").addEventListener("input",renderRegistry);
@@ -1012,13 +1012,13 @@ function wordDiff(a,b){
 function storyOf(v){
   const first=v.copies[0],last=v.copies[v.copies.length-1];
   let t="First seen "+first.date+", posted by @elonmusk. ";
-  t+="It was copied "+v.copies.length+" times by the index host through "+last.date+", changing a few words each time. ";
+  t+="It was copied "+v.copies.length+" times by the first poster through "+last.date+", changing a few words each time. ";
   if(v.name==="Give Grok your hardest X"){
     t+="Then it split. The jobs wording spread to 3 other people as a slogan about treating Grok Bot like an employee. ";
     t+="The tasks wording spread to 10 other people, mostly as jokes about Grok Bot asking for their hardest tasks in DMs. ";
     t+="The joke version won: more hosts, faster, and almost no open source AI content left in it.";
   }else{
-    t+="Other hosts have not been sampled for this meme yet, so the story stops at the index host for now.";
+    t+="Other hosts have not been sampled for this meme yet, so the story stops at the first poster for now.";
   }
   return t;
 }
@@ -1026,33 +1026,33 @@ function renderCase(i){
   const v=VARIANTS[i],c=characteristics(v),el=document.getElementById("caseDetail");
   let h="<h2 style='border-top:0;margin-top:0'>Case: "+v.name+"</h2>"+
    "<div class='stats'>"+
-   "<div class='stat'><b>"+c.copies+"</b><span>copies, index host</span></div>"+
-   "<div class='stat'><b>"+c.hosts+"</b><span>hosts observed</span></div>"+
+   "<div class='stat'><b>"+c.copies+"</b><span>copies by first poster</span></div>"+
+   "<div class='stat'><b>"+c.hosts+"</b><span>people who posted it</span></div>"+
    "<div class='stat'><b>"+c.span+"d</b><span>observed span</span></div>"+
    "<div class='stat'><b>"+c.gen+"</b><span>days per generation</span></div>"+
-   "<div class='stat'><b>"+c.offspring+"</b><span>secondary hosts</span></div></div>"+
+   "<div class='stat'><b>"+c.offspring+"</b><span>other people who spread it</span></div></div>"+
    "<p class='note'>Word flavor: "+phenotype(v.copies)+". Infection rate needs an exposure denominator, not yet sampled, so none is claimed.</p>"+
    "<h2>The story</h2><p>"+storyOf(v)+"</p>"+
    "<h2>Copy by copy, starting with @elonmusk</h2>";
   v.copies.forEach((p,idx)=>{
     const d=idx?wordDiff(v.copies[idx-1].text,p.text):null;
     h+="<div class='post' style='margin-left:"+(idx*16)+"px'><div class='meta'>"+
-      (idx?"copy "+idx:"index case")+" / "+p.date+" / <span class='hostlink' data-host='@elonmusk'>@elonmusk</span>"+
+      (idx?"copy "+idx:"first copy found")+" / "+p.date+" / <span class='hostlink' data-host='@elonmusk'>@elonmusk</span>"+
       (p.url?" / <a href='"+p.url+"' target='_blank' rel='noopener'>post</a>":"")+"</div><p class='ltext'></p>"+
-      (d?"<div class='meta'>mutation: +["+d.added.join(", ")+"] -["+d.dropped.join(", ")+"]</div>":"")+"</div>";
+      (d?"<div class='meta'>words changed: added ["+d.added.join(", ")+"], removed ["+d.dropped.join(", ")+"]</div>":"")+"</div>";
   });
   if(v.name==="Give Grok your hardest X"){
     const jobs=TRANSMISSION.filter(t=>t.lineage==="jobs"),tasks=TRANSMISSION.filter(t=>t.lineage==="tasks");
-    h+="<h2>Observed spread: "+TRANSMISSION.length+" other hosts</h2>"+
-     "<p class='note'>Two sublineages. Jobs ("+jobs.length+" hosts) carries the employee framing, quoted straight. Tasks ("+tasks.length+" hosts) carries the Grok Bot DM prompt and mutates into jokes. Same ancestor, different selection pressure: one lineage is a slogan, the other is a punchline.</p>"+
+    h+="<h2>Spread to "+TRANSMISSION.length+" other people</h2>"+
+     "<p class='note'>Two versions split off. Jobs ("+jobs.length+" people) carries the employee framing, quoted straight. Tasks ("+tasks.length+" people) carries the Grok Bot DM prompt and mutates into jokes. Same starting meme, different fate: one version is a slogan, the other is a punchline.</p>"+
      "<canvas id='spreadChart' width='844' height='170'></canvas>"+
-     "<p class='note'>Cumulative hosts by day, jobs (orange) vs tasks (blue).</p>";
+     "<p class='note'>People reached, by day, jobs (orange) vs tasks (blue).</p>";
     for(const t of TRANSMISSION){
       h+="<div class='post'><div class='meta'>"+t.date+" / <span class='hostlink' data-host='"+t.host+"'>"+t.host+"</span> / "+t.kind+" / lineage "+t.lineage+
         " / Petri "+t.score+"/10 / <a href='"+t.url+"' target='_blank' rel='noopener'>post</a></div><p class='ttext'></p></div>";
     }
   }else{
-    h+="<p class='note'>Second hosts not sampled for this variant yet. Sampling route: search X for its distinctive phrasing, record host, date, kind, exact text.</p>";
+    h+="<p class='note'>We have not looked for other people spreading this meme yet. To look: search X for its exact wording and record who posted it, when, and what they wrote.</p>";
   }
   el.innerHTML=h;
   el.querySelectorAll(".ltext").forEach((n,idx)=>n.textContent=v.copies[idx].text||"(no text post)");
@@ -1082,8 +1082,8 @@ function accountTrace(host){
   return TRANSMISSION.filter(t=>t.host===host).map(t=>({date:t.date,text:t.text,url:t.url}));
 }
 function accountScore(host){
-  if(host==="@elonmusk")return{score:4,trend:"4 this week, 6 long trace",
-    evidence:"This week: promotes Grok Bot as employee and Tesla products, no open weights or right to publish in 40 posts, score 4. Long trace: xAI released Grok-1 weights and architecture under Apache 2.0 in March 2024, and he sued OpenAI over abandoning open research. Against that: no training data or training code in the release, and later Grok models stayed closed. Long trace score 6. A six day window cannot see a weights release. Actions off the post trace are evidence too, and this page now says so."};
+  if(host==="@elonmusk")return{score:4,trend:"4 this week, 6 long record",
+    evidence:"This week: promotes Grok Bot as employee and Tesla products, no open weights or right to publish in 40 posts, score 4. Long record: xAI released Grok-1 weights and architecture under Apache 2.0 in March 2024, and he sued OpenAI over abandoning open research. Against that: no training data or training code in the release, and later Grok models stayed closed. Long record score 6. Six days of posts cannot show a model release from 2024. What a person did matters too, not only what they posted this week."};
   const t=TRANSMISSION.find(x=>x.host===host);
   return{score:t.score,trend:"one post, wide uncertainty",
     evidence:t.lineage==="jobs"?"Carries the employee framing for a closed product.":"Joking reaction to the DM prompt; openness neither argued nor opposed."+
@@ -1101,9 +1101,9 @@ function renderAccounts(){
 }
 function renderAccount(host){
   const s=accountScore(host),trace=accountTrace(host),el=document.getElementById("accountDetail");
-  let h="<h2>Trace: "+host+"</h2><div class='stats'>"+
+  let h="<h2>Posts by "+host+"</h2><div class='stats'>"+
    "<div class='stat'><b>"+s.score+"/10</b><span>open AI score</span></div>"+
-   "<div class='stat'><b>"+trace.length+"</b><span>posts in trace</span></div>"+
+   "<div class='stat'><b>"+trace.length+"</b><span>posts we read</span></div>"+
    "<div class='stat'><b>"+s.trend.split(",")[0]+"</b><span>trend</span></div></div>"+
    "<p class='note'>Why this score: "+s.evidence+"</p>";
   for(const p of trace){
