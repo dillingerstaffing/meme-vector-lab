@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="build" content="4d18a7e8b3">
+<meta name="build" content="ad7e7a254a">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>MEME VECTOR LAB</title>
 <meta name="description" content="A tool to browse memes, watch them spread person to person, and score people toward free and accessible open source AI.">
@@ -45,6 +45,7 @@ footer{margin-top:28px;color:var(--muted);font-size:13px}
 <body>
 <main>
 <h1>Meme Vector Lab<span class="dot">.</span></h1>
+<p class="meta" id="overview"></p>
 <div class="bar">
 <input id="q" type="search" placeholder="Search memes or people">
 <select id="topic"><option>All topics</option></select>
@@ -957,9 +958,11 @@ function layout(list){
   const cx=stage.width/2,cy=stage.height/2;
   list.forEach((n,i)=>{
     if(i===0){n.x=cx;n.y=cy;n.r=17;return;}
-    const ring=1+Math.floor((i-1)/8),slot=(i-1)%8,per=Math.min(8,list.length-1-(ring-1)*8);
-    const ang=(slot/Math.max(per,1))*Math.PI*2+ring*0.5;
-    const rad=95*ring;
+    const ring=1+Math.max(0,(new Date(n.date)-new Date(list[0].date))/86400000);
+    const sameDay=list.filter(m=>m.date===n.date&&m!==list[0]);
+    const slot=sameDay.indexOf(n),per=Math.max(sameDay.length,1);
+    const ang=(slot/per)*Math.PI*2+ring*0.5;
+    const rad=52*ring;
     n.x=cx+Math.cos(ang)*rad*1.35;n.y=cy+Math.sin(ang)*rad*0.82;n.r=n.version==="copy"?10:13;
   });
 }
@@ -985,7 +988,10 @@ function draw(){
   const people=new Set(nodes.map(n=>n.host)).size;
   const jobs=nodes.filter(n=>n.version==="jobs").length;
   const tasks=nodes.filter(n=>n.version==="tasks").length;
+  const perDay=DAYS.map(d=>all.filter(n=>n.date===d).length);
+  document.getElementById("stats").title="New posts per day: "+DAYS.map((d,i)=>d.slice(5)+"="+perDay[i]).join(", ");
   document.getElementById("stats").innerHTML=
+    stat(perDay.map(v=>"▮".repeat(Math.min(v,12))||"·").join(" "),"new posts per day")+
     stat(nodes.length,"posts shown")+stat(people,"people")+stat(jobs,"jobs version")+
     stat(tasks,"tasks version")+stat(flavor(meme.copies),"word flavor");
 }
@@ -1053,6 +1059,9 @@ function renderSuper(){
      "<td style='padding:6px 8px;border-bottom:1px solid var(--line);text-align:right'><b>"+r.secondary+"</b> secondary copies</td>"+
      "<td style='padding:6px 8px;border-bottom:1px solid var(--line)' class='meta'>"+r.note+"</td></tr>").join("")+"</table>";
 }
+document.getElementById("overview").textContent=
+ MEMES.length+" memes, "+SPECIMEN.per_post.length+" posts by @elonmusk, Dec 25 to 30, plus "+
+ (SPREAD.length+Object.values(OTHER_SPREAD).reduce((a,b)=>a+b.length,0))+" posts by other people. Overview first, then pick one meme, then tap a person.";
 renderList();draw();inspect(nodesFor(MEMES[current])[0]);renderSuper();
 </script>
 </body>
