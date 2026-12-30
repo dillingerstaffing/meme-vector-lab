@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="build" content="965877b56f">
+<meta name="build" content="91afc5cb4a">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>MEME VECTOR LAB: identify, trace, and score meme variants</title>
 <meta name="description" content="Identify meme variants, trace which accounts spread them, measure infection characteristics, filter by topic, and score each account trace with Petri judge dimensions toward free and accessible open source AI.">
@@ -1083,7 +1083,7 @@ function accountTrace(host){
 }
 function accountScore(host){
   if(host==="@elonmusk")return{score:4,trend:"4 this week, 6 long record",
-    evidence:"This week: promotes Grok Bot as employee and Tesla products, no open weights or right to publish in 40 posts, score 4. Long record: xAI released Grok-1 weights and architecture under Apache 2.0 in March 2024, and he sued OpenAI over abandoning open research. Against that: no training data or training code in the release, and later Grok models stayed closed. Long record score 6. Six days of posts cannot show a model release from 2024. What a person did matters too, not only what they posted this week."};
+    evidence:"This week: promotes Grok Bot as employee and Tesla products, no open weights or right to publish in 40 posts, score 4. Long record: xAI released Grok-1 weights and architecture under Apache 2.0 in March 2024, he sued OpenAI over abandoning open research, and he backs Nvidia, whose open models and tools fill 33 cards on lessclosed.com. Against that: no training data or training code in the release, and later Grok models stayed closed. Long record score 6. Six days of posts cannot show a model release from 2024. What a person did matters too, not only what they posted this week."};
   const t=TRANSMISSION.find(x=>x.host===host);
   return{score:t.score,trend:"one post, wide uncertainty",
     evidence:t.lineage==="jobs"?"Carries the employee framing for a closed product.":"Joking reaction to the DM prompt; openness neither argued nor opposed."+
