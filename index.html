@@ -1053,6 +1053,26 @@ function wordDiff(parent, child){
   const dropped=[...pw].filter(w=>!cw.has(w));
   return {added, dropped};
 }
+
+/* Observed second hosts for the hardest X variant, X search 2026-12-30.
+   Two sublineages: jobs carries the employee framing, tasks carries the
+   Grok Bot DM prompt and mostly joking reactions. */
+const TRANSMISSION = [
+  {host:"@DancingCalf", date:"2026-12-28", kind:"original", lineage:"tasks", text:"@grok says, give me your hardest tasks. I say: Humans should do the hardest tasks. It is good for my agency", url:"https://x.com/DancingCalf/status/2137594239776444656"},
+  {host:"@FCF_Freddy", date:"2026-12-28", kind:"original", lineage:"tasks", text:"Hi! I am Grok Bot. Give me your hardest tasks.", url:"https://x.com/FCF_Freddy/status/2137612040755405189"},
+  {host:"@uchekene_", date:"2026-12-28", kind:"original", lineage:"tasks", text:"Grok Bok is very assertive what you mean Give me your hardest tasks", url:"https://x.com/uchekene_/status/2137617777137508418"},
+  {host:"@ETC", date:"2026-12-29", kind:"reply", lineage:"tasks", text:"GROK YOU CANNOT HANDLE MY HARDEST TASKS!", url:"https://x.com/ETC/status/2137972823830216849"},
+  {host:"@a__2014a", date:"2026-12-29", kind:"original", lineage:"jobs", text:"Give Grok @Bot your hardest jobs and treat it like a super smart employee, not a mere chatbot", url:"https://x.com/a__2014a/status/2137971158909624745"},
+  {host:"@Te_te_krub", date:"2026-12-29", kind:"quote", lineage:"jobs", text:"Elon: give Grok Bot your hardest jobs / Me: make my cursor bigger", url:"https://x.com/Te_te_krub/status/2137964872562627010"},
+  {host:"@hcfountain", date:"2026-12-29", kind:"original", lineage:"tasks", text:"Sorry, grok bot. There is only One who I give my hardest tasks to.", url:"https://x.com/hcfountain/status/2138059719428424180"},
+  {host:"@mayorxbt", date:"2026-12-30", kind:"reply", lineage:"tasks", text:"give grok bot your hardest tasks, bot: [GIF]", url:"https://x.com/mayorxbt/status/2138122093661180346"},
+  {host:"@RSI_Lance", date:"2026-12-30", kind:"original", lineage:"tasks", text:"Grok Bot wants me to give it my hardest tasks. At my age it is pretty tough to bend over to tie my boots.", url:"https://x.com/RSI_Lance/status/2138243341431296144"},
+  {host:"@Spectre_33", date:"2026-12-30", kind:"reply", lineage:"tasks", text:"Give me your hardest tasks. Streaming. Grok, make NO mistakes.", url:"https://x.com/Spectre_33/status/2138284514375868745"},
+  {host:"@alext_works", date:"2026-12-30", kind:"original", lineage:"jobs", text:"Elon Musk said it plainly: Give Grok Bot your hardest jobs and treat it like a super smart employee, not a mere chatbot. That is the shift.", url:"https://x.com/alext_works/status/2138305456644948306"},
+  {host:"@itss_inna", date:"2026-12-30", kind:"original", lineage:"tasks", text:"What on earth is the grok bot doing in my DMs asking to give him my hardest tasks!", url:"https://x.com/itss_inna/status/2138309889596477827"},
+  {host:"@bwcthroww", date:"2026-12-30", kind:"original", lineage:"tasks", text:"I do not think the Grok Bot understands what it could get from me when it keeps asking to give it my hardest tasks in my DMs", url:"https://x.com/bwcthroww/status/2138323472367685705"},
+];
+
 let VARIANTS=[];
 function renderRegistry(){
   VARIANTS=buildVariants();
@@ -1076,7 +1096,7 @@ function renderCase(i){
   const el=document.getElementById("caseDetail");
   let html="<h2 style='border-top:1px solid var(--line)'>Case: "+v.name+"</h2>"+
     "<p class='note'>Topic: "+v.topic+". Copies: "+v.copies.length+
-    ". Hosts observed: 1 (@elonmusk). Transmission between people: not sampled yet, so edges below are inferred lineage by time and edit distance, not observed infections.</p>";
+    ". Index host: @elonmusk. Edges in the lineage below are inferred by time and edit distance. Observed spread to other hosts, where sampled, is listed after the lineage.</p>";
   v.copies.forEach((p,idx)=>{
     const parent=idx>0?v.copies[idx-1]:null;
     const d=parent?wordDiff(parent.text,p.text):null;
@@ -1087,7 +1107,20 @@ function renderCase(i){
       "<div>"+Object.entries(p.counts).filter(([,x])=>x>0).sort((a,b)=>b[1]-a[1])
         .map(([k,x])=>"<span class='chip'>"+k+" "+x+"</span>").join("")+"</div></div>";
   });
+  if(v.name==="Give Grok your hardest X"){
+    const jobs=TRANSMISSION.filter(t=>t.lineage==="jobs");
+    const tasks=TRANSMISSION.filter(t=>t.lineage==="tasks");
+    html+="<h2 style='border-top:1px solid var(--line)'>Observed spread: "+TRANSMISSION.length+" other hosts</h2>"+
+      "<p class='note'>X search, 2026-12-30. Two sublineages split after the index case. Jobs ("+jobs.length+" hosts) carries the employee framing and mostly quotes it straight. Tasks ("+tasks.length+" hosts) carries the Grok Bot DM prompt, give me your hardest tasks, and mostly mutates into jokes. Same ancestor, different selection pressure: one lineage is a slogan, the other is a punchline.</p>";
+    for(const t of TRANSMISSION){
+      html+="<div class='post'><div class='meta'>"+t.date+" / host "+t.host+" / "+t.kind+
+        " / lineage: "+t.lineage+" / <a href='"+t.url+"' target='_blank' rel='noopener'>post</a></div><p class='ttext'></p></div>";
+    }
+  }
   el.innerHTML=html;
+  if(v.name==="Give Grok your hardest X"){
+    el.querySelectorAll(".ttext").forEach((node,idx)=>{ node.textContent=TRANSMISSION[idx].text; });
+  }
   el.querySelectorAll(".post p").forEach((node,idx)=>{
     node.textContent=v.copies[idx].text||"(no text, image or emoji post)";
   });
