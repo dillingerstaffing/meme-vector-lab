@@ -105,6 +105,10 @@ footer{margin-top:48px;border-top:1px solid var(--ink);padding-top:12px;color:va
 
 <h2>02 / The specimen: Elon Musk on X</h2>
 <p class="note" id="specimenNote"></p>
+<p class="note">Filter the specimen by topic or cultural unit. The phenotype table recomputes for the subset, the same way a variant registry would slice cases by topic before comparing strains.</p>
+<p id="topicChips"></p>
+<p><input id="postSearch" type="search" placeholder="Search posts or categories, e.g. open source AI" style="width:100%;font:inherit;padding:10px;border:1px solid var(--ink);background:#fff;border-radius:2px;min-height:44px"></p>
+<p class="note" id="subsetNote"></p>
 <table id="catTable"><thead><tr><th>Category</th><th class="num">Hits</th><th class="num">% of words</th><th style="width:38%"></th></tr></thead><tbody></tbody></table>
 <div id="posts"></div>
 
@@ -119,6 +123,7 @@ footer{margin-top:48px;border-top:1px solid var(--ink);padding-top:12px;color:va
 <p class="note">Infection: a person adopts the variant by reposting or quoting it in its own voice. Exposure is the denominator: impressions, or followers of spreading accounts when impressions are unavailable. Without a denominator there is no rate, only applause.</p>
 <p class="note">Phenotype: psyLex category rates per variant, scored blind to outcome, with a dictionary fixed before outcomes are looked at. Fitness: secondary infections per spreader, time to peak, and survival time of the variant.</p>
 <p class="note">Test: does phenotype predict fitness out of sample, after controlling for author reach, posting time, and topic? If certainty and anger rates add no predictive power over reach alone, the trait story is dead and we say so. Negative control: shuffled dictionaries must predict nothing. If they predict as well as the real one, the assay is measuring noise.</p>
+<p class="note">Registry: cases are indexed by variant, topic, and cultural unit, not only by account. A reader can pull every variant in the open source AI cluster and compare phenotype and fitness inside that subset, against matched variants outside it. Search is a filter over cases, never a substitute for the denominator.</p>
 <p class="note">Confounds that kill naive versions: the ranking algorithm is not a contact network, one superspreader is not a population, screenshots break text lineage, and deleted posts censor the failures. Any result that ignores those is a story, not a measurement.</p>
 
 <h2>05 / Method and limits</h2>
@@ -929,37 +934,79 @@ const SPECIMEN = {
 };
 
 /* ---------- specimen table ---------- */
-(function(){
+const TOPICS = {
+  "All": null,
+  "Open source AI": ["ai","grok","open source","model","bot","super intelligence"],
+  "Space": ["mars","moon","starship","starlink","orbit","spacex","satellites","civilization"],
+  "Tesla": ["tesla","cybercab","self-driving","fsd","chauffeur"],
+  "Money": ["shares","child","account","cost","kg","freight"],
+  "Social": ["join","friends","family","people","advertise","internet"]
+};
+let activeTopic = "All";
+function postMatches(p, query){
+  const text = p.text.toLowerCase();
+  const keys = TOPICS[activeTopic];
+  if(keys && !keys.some(k=>text.includes(k))) return false;
+  if(query){
+    const cats = Object.entries(p.counts).filter(([,v])=>v>0).map(([k])=>k).join(" ");
+    if(!(text+" "+cats).includes(query)) return false;
+  }
+  return true;
+}
+function renderSpecimen(){
   const note = document.getElementById("specimenNote");
   const tbody = document.querySelector("#catTable tbody");
-  if(!SPECIMEN || !SPECIMEN.posts){
-    note.textContent = "Specimen data not loaded yet.";
-    return;
-  }
+  const postsEl = document.getElementById("posts");
+  if(!SPECIMEN || !SPECIMEN.posts){ note.textContent="Specimen data not loaded yet."; return; }
   note.textContent = SPECIMEN.posts + " recent posts, " + SPECIMEN.total_words +
     " words, " + SPECIMEN.classified_pct + "% of words matched the dictionary. " +
     "Counts are psyLex output from the sandboxed run.";
-  const rows = Object.entries(SPECIMEN.category_pct_of_words)
-    .sort((a,b)=>b[1]-a[1]);
-  const max = rows.length ? rows[0][1] : 1;
-  for(const [cat,pct] of rows){
-    const tr = document.createElement("tr");
-    tr.innerHTML = "<td>"+cat+"</td><td class='num'>"+SPECIMEN.category_counts[cat]+
-      "</td><td class='num'>"+pct.toFixed(2)+"</td>"+
-      "<td><div class='bar' style='width:"+Math.max(1,100*pct/max)+"%'></div></td>";
-    tbody.appendChild(tr);
+  const query = document.getElementById("postSearch").value.trim().toLowerCase();
+  const subset = SPECIMEN.per_post.filter(p=>postMatches(p,query));
+  const words = subset.reduce((a,p)=>a+p.words,0);
+  const counts = {};
+  for(const p of subset) for(const [k,v] of Object.entries(p.counts)) counts[k]=(counts[k]||0)+v;
+  document.getElementById("subsetNote").textContent =
+    "Showing " + subset.length + " of " + SPECIMEN.posts + " posts, " + words +
+    " words" + (activeTopic!=="All" ? ", topic: "+activeTopic : "") +
+    (query ? ", matching \""+query+"\"" : "") + ".";
+  const rows = Object.entries(counts)
+    .map(([k,v])=>[k,v,words?100*v/words:0]).sort((a,b)=>b[2]-a[2]);
+  const max = rows.length ? rows[0][2] : 1;
+  tbody.innerHTML = rows.map(([cat,hits,pct])=>
+    "<tr><td>"+cat+"</td><td class='num'>"+hits+"</td><td class='num'>"+pct.toFixed(2)+
+    "</td><td><div class='bar' style='width:"+Math.max(1,100*pct/max)+"%'></div></td></tr>").join("");
+  postsEl.innerHTML = "";
+  if(!subset.length){
+    postsEl.innerHTML = "<p class='note'>No posts in this subset. A variant registry would report zero cases here, not hide the empty cell.</p>";
   }
-  const posts = document.getElementById("posts");
-  for(const p of SPECIMEN.per_post){
+  for(const p of subset){
     const div = document.createElement("div");
     div.className = "post";
     const chips = Object.entries(p.counts).filter(([,v])=>v>0)
       .sort((a,b)=>b[1]-a[1]).map(([k,v])=>"<span class='chip'>"+k+" "+v+"</span>").join("");
     const link = p.url ? " <a href='"+p.url+"' target='_blank' rel='noopener'>post</a>" : "";
     div.innerHTML = "<div class='meta'>"+(p.date||"")+link+" / "+p.words+" words</div><p></p><div>"+chips+"</div>";
-    div.querySelector("p").textContent = p.text;
-    posts.appendChild(div);
+    div.querySelector("p").textContent = p.text || "(no text, image or emoji post)";
+    postsEl.appendChild(div);
   }
+}
+(function(){
+  const wrap = document.getElementById("topicChips");
+  for(const name of Object.keys(TOPICS)){
+    const b = document.createElement("button");
+    b.textContent = name;
+    b.className = name==="All" ? "" : "alt";
+    b.style.margin = "0 6px 6px 0";
+    b.addEventListener("click",()=>{
+      activeTopic = name;
+      [...wrap.children].forEach(x=>x.className = x.textContent===name ? "" : "alt");
+      renderSpecimen();
+    });
+    wrap.appendChild(b);
+  }
+  document.getElementById("postSearch").addEventListener("input",renderSpecimen);
+  renderSpecimen();
 })();
 
 /* ---------- paste scorer ---------- */
@@ -1145,6 +1192,8 @@ $("pause").addEventListener("click",()=>{
   else { timer=setInterval(step,120); $("pause").textContent="Pause"; }
 });
 syncLabels(); seed();
+for(let i=0;i<45;i++) step();
+timer=setInterval(step,120);
 </script>
 </body>
 </html>
