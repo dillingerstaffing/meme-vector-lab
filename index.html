@@ -103,7 +103,13 @@ footer{margin-top:48px;border-top:1px solid var(--ink);padding-top:12px;color:va
 <div class="stat"><b id="sZero">-</b><span>spreaders infecting nobody</span></div>
 </div>
 
-<h2>02 / The specimen: Elon Musk on X</h2>
+<h2>02 / Variant registry: what memes exist here</h2>
+<p class="note">A variant is a cluster of near duplicate copies. This registry is built from the specimen below: 40 posts from one host account, clustered by shared phrasing. Copies from a single host show mutation over time. They do not yet show person to person transmission, because no second host has been sampled. That gap is labeled, not hidden.</p>
+<p><input id="variantSearch" type="search" placeholder="Search variants by name, topic, or phenotype, e.g. grok, future, space" style="width:100%;font:inherit;padding:10px;border:1px solid var(--ink);background:#fff;border-radius:2px;min-height:44px"></p>
+<div id="registry"></div>
+<div id="caseDetail"></div>
+
+<h2>03 / The specimen: Elon Musk on X</h2>
 <p class="note" id="specimenNote"></p>
 <p class="note">Filter the specimen by topic or cultural unit. The phenotype table recomputes for the subset, the same way a variant registry would slice cases by topic before comparing strains.</p>
 <p id="topicChips"></p>
@@ -112,13 +118,13 @@ footer{margin-top:48px;border-top:1px solid var(--ink);padding-top:12px;color:va
 <table id="catTable"><thead><tr><th>Category</th><th class="num">Hits</th><th class="num">% of words</th><th style="width:38%"></th></tr></thead><tbody></tbody></table>
 <div id="posts"></div>
 
-<h2>03 / Score your own text</h2>
+<h2>04 / Score your own text</h2>
 <p class="note">Same dictionary, counted in your browser. Nothing leaves this page.</p>
 <textarea id="paste" placeholder="Paste a post, a slogan, a manifesto..."></textarea>
 <p><button id="score">Score it</button></p>
 <div id="scoreOut"></div>
 
-<h2>04 / What would make this science</h2>
+<h2>05 / What would make this science</h2>
 <p class="note">Unit: a variant is a cluster of near duplicate posts, not a topic and not an author. Lineage is edit distance between copies. A mutation is a copy that changes the text, the image, or the claim.</p>
 <p class="note">Infection: a person adopts the variant by reposting or quoting it in its own voice. Exposure is the denominator: impressions, or followers of spreading accounts when impressions are unavailable. Without a denominator there is no rate, only applause.</p>
 <p class="note">Phenotype: psyLex category rates per variant, scored blind to outcome, with a dictionary fixed before outcomes are looked at. Fitness: secondary infections per spreader, time to peak, and survival time of the variant.</p>
@@ -126,7 +132,7 @@ footer{margin-top:48px;border-top:1px solid var(--ink);padding-top:12px;color:va
 <p class="note">Registry: cases are indexed by variant, topic, and cultural unit, not only by account. A reader can pull every variant in the open source AI cluster and compare phenotype and fitness inside that subset, against matched variants outside it. Search is a filter over cases, never a substitute for the denominator.</p>
 <p class="note">Confounds that kill naive versions: the ranking algorithm is not a contact network, one superspreader is not a population, screenshots break text lineage, and deleted posts censor the failures. Any result that ignores those is a story, not a measurement.</p>
 
-<h2>05 / Method and limits</h2>
+<h2>06 / Method and limits</h2>
 <p class="note">psyLex (github.com/seanrife/psyLex) counts words against a dictionary, LIWC style. It ships no dictionary, so this experiment uses a hand built 139 entry dictionary with ten categories: positive, negative, anger, certainty, tentative, social, power, achievement, future, threat. It is not LIWC and its scores are not comparable to LIWC scores.</p>
 <p class="note">The psyLex code ran unmodified inside a sandbox with no network, no home directory, and only the declared input files. It could not reach GitHub, X, or any credential. Two upstream gaps were bridged by the runner: missing imports were injected, and a light stemmer shim stood in for nltk, which was unavailable offline.</p>
 <p class="note">Unit of analysis: one account counts as one person who can be infected. Bots, alts, and shared accounts break that assumption, and any real dataset must say how it handled them.</p>
@@ -1008,6 +1014,88 @@ function renderSpecimen(){
   document.getElementById("postSearch").addEventListener("input",renderSpecimen);
   renderSpecimen();
 })();
+
+
+/* ---------- variant registry ---------- */
+const VARIANT_RULES = [
+  {name:"Give Grok your hardest X", topic:"Open source AI", match:t=>/hardest (jobs|tasks|problems)/.test(t)},
+  {name:"Grok Bot as employee", topic:"Open source AI", match:t=>/grok @bot|team of employees|your bots/.test(t)},
+  {name:"Civilization scale", topic:"Space", match:t=>/civilization|moon|mars/.test(t)},
+  {name:"Tesla self driving pitch", topic:"Tesla", match:t=>/tesla|self-driving|cybercab|chauffeur/.test(t)},
+  {name:"One word affirmation", topic:"Social", match:t=>/^(true|yes|yeah|lol|interesting|grok)[.! :)🥰]*$/.test(t.trim())},
+  {name:"Join us recruitment", topic:"Social", match:t=>/^join/.test(t)},
+  {name:"Physics aphorism", topic:"Space", match:t=>/physics|exponential growth|compression/.test(t)},
+];
+function buildVariants(){
+  const used = new Set();
+  const variants = [];
+  for(const rule of VARIANT_RULES){
+    const copies = SPECIMEN.per_post
+      .filter(p=>rule.match(p.text.toLowerCase()))
+      .sort((a,b)=>a.date.localeCompare(b.date));
+    copies.forEach(p=>used.add(p.url));
+    if(copies.length) variants.push({name:rule.name, topic:rule.topic, copies});
+  }
+  const rest = SPECIMEN.per_post.filter(p=>!used.has(p.url));
+  if(rest.length) variants.push({name:"Unclustered singletons", topic:"Mixed", copies:rest});
+  return variants;
+}
+function topPhenotype(copies){
+  const counts={};
+  for(const p of copies) for(const [k,v] of Object.entries(p.counts)) counts[k]=(counts[k]||0)+v;
+  const top=Object.entries(counts).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  return top.length?top.map(([k,v])=>k+" "+v).join(", "):"no dictionary hits";
+}
+function wordDiff(parent, child){
+  const pw=new Set(parent.toLowerCase().match(/\w+/g)||[]);
+  const cw=new Set(child.toLowerCase().match(/\w+/g)||[]);
+  const added=[...cw].filter(w=>!pw.has(w));
+  const dropped=[...pw].filter(w=>!cw.has(w));
+  return {added, dropped};
+}
+let VARIANTS=[];
+function renderRegistry(){
+  VARIANTS=buildVariants();
+  const q=document.getElementById("variantSearch").value.trim().toLowerCase();
+  const el=document.getElementById("registry");
+  const rows=VARIANTS.filter(v=>!q ||
+    (v.name+" "+v.topic+" "+topPhenotype(v.copies)).toLowerCase().includes(q));
+  if(!rows.length){ el.innerHTML="<p class='note'>No variants match. Zero cases is a result.</p>"; return; }
+  el.innerHTML="<table><thead><tr><th>Variant</th><th>Topic</th><th class='num'>Copies</th><th>First to last seen</th><th>Phenotype, top hits</th><th></th></tr></thead><tbody>"+
+    rows.map(v=>{
+      const i=VARIANTS.indexOf(v);
+      return "<tr><td><b>"+v.name+"</b></td><td>"+v.topic+"</td><td class='num'>"+v.copies.length+
+      "</td><td>"+v.copies[0].date+" to "+v.copies[v.copies.length-1].date+"</td><td>"+topPhenotype(v.copies)+
+      "</td><td><button class='alt' data-variant='"+i+"'>Trace</button></td></tr>";
+    }).join("")+"</tbody></table>";
+  el.querySelectorAll("button[data-variant]").forEach(b=>
+    b.addEventListener("click",()=>renderCase(+b.dataset.variant)));
+}
+function renderCase(i){
+  const v=VARIANTS[i];
+  const el=document.getElementById("caseDetail");
+  let html="<h2 style='border-top:1px solid var(--line)'>Case: "+v.name+"</h2>"+
+    "<p class='note'>Topic: "+v.topic+". Copies: "+v.copies.length+
+    ". Hosts observed: 1 (@elonmusk). Transmission between people: not sampled yet, so edges below are inferred lineage by time and edit distance, not observed infections.</p>";
+  v.copies.forEach((p,idx)=>{
+    const parent=idx>0?v.copies[idx-1]:null;
+    const d=parent?wordDiff(parent.text,p.text):null;
+    html+="<div class='post' style='margin-left:"+(idx*18)+"px'>"+
+      "<div class='meta'>"+(idx===0?"index case":"copy "+idx)+" / "+p.date+" / host @elonmusk"+
+      (p.url?" / <a href='"+p.url+"' target='_blank' rel='noopener'>post</a>":"")+"</div><p></p>"+
+      (d?"<div class='meta'>mutation vs parent: +["+d.added.join(", ")+"] -["+d.dropped.join(", ")+"]</div>":"")+
+      "<div>"+Object.entries(p.counts).filter(([,x])=>x>0).sort((a,b)=>b[1]-a[1])
+        .map(([k,x])=>"<span class='chip'>"+k+" "+x+"</span>").join("")+"</div></div>";
+  });
+  el.innerHTML=html;
+  el.querySelectorAll(".post p").forEach((node,idx)=>{
+    node.textContent=v.copies[idx].text||"(no text, image or emoji post)";
+  });
+  el.scrollIntoView({behavior:"smooth",block:"start"});
+}
+document.getElementById("variantSearch").addEventListener("input",renderRegistry);
+renderRegistry();
+if(VARIANTS.length) renderCase(0);
 
 /* ---------- paste scorer ---------- */
 function stem(w){
