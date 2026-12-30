@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Cache-Control" content="no-cache">
-<meta name="build" content="7baa2d9a0e">
+<meta name="build" content="4d18a7e8b3">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>MEME VECTOR LAB</title>
 <meta name="description" content="A tool to browse memes, watch them spread person to person, and score people toward free and accessible open source AI.">
@@ -933,7 +933,7 @@ function buildMemes(){
   return out;
 }
 const MEMES=buildMemes();
-let current=0,dayIdx=5,nodes=[],selected=null,playing=null;
+let current=MEMES.findIndex(m=>m.name==="Give Grok your hardest X"),dayIdx=5,nodes=[],selected=null,playing=null;
 const DAYS=["2026-12-25","2026-12-26","2026-12-27","2026-12-28","2026-12-29","2026-12-30"];
 const stage=document.getElementById("stage"),ctx=stage.getContext("2d");
 
@@ -1053,7 +1053,7 @@ function renderSuper(){
      "<td style='padding:6px 8px;border-bottom:1px solid var(--line);text-align:right'><b>"+r.secondary+"</b> secondary copies</td>"+
      "<td style='padding:6px 8px;border-bottom:1px solid var(--line)' class='meta'>"+r.note+"</td></tr>").join("")+"</table>";
 }
-renderList();draw();inspect(nodesFor(MEMES[0])[0]);renderSuper();
+renderList();draw();inspect(nodesFor(MEMES[current])[0]);renderSuper();
 </script>
 </body>
 </html>
